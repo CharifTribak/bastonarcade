@@ -5,7 +5,7 @@
 <!-- the page may only load code from itself and talk to the services it uses: anything else is blocked by the browser -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://chariftribak.goatcounter.com; font-src 'self'; media-src 'self' blob: data:; connect-src 'self' https://chariftribak.goatcounter.com https://*.metered.live https://yxwwkjzcoglfctrbayzv.supabase.co https://0.peerjs.com wss://0.peerjs.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Baston Arcade : 23 jeux multijoueurs gratuits, sans compte ni appli</title>
+<title>Baston Arcade : 24 jeux multijoueurs gratuits, sans compte ni appli</title>
 <meta name="description" content="Vingt-trois jeux multijoueurs dans le navigateur : Gravats, Les Gardiens, Derby, Armada, Tape-taupe, Curling, Chaises musicales, Code secret, Kabaddi, Balle au prisonnier, Chars, Les bergers, Drakkars, Bûcherons, Agility, Galop, Méduse, Blob, Grand Prix Baston, L'Atelier de Léonard, Le Minotaure, Carrom et Dahi Handi. Un salon, un code, de 1 à 5 joueurs.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Baston Arcade">
@@ -790,6 +790,62 @@ html,body{overscroll-behavior-y:none}   /* no pull-to-refresh: a reload would dr
 #cmTime.low{background:#E8262B;color:#fff}
 #cmTime:empty{display:none}
 
+/* ---- colonie zombie ---- */
+.zbhead,.zbstage,.zbbar,.zbnotes{width:min(100%,660px);box-sizing:border-box}
+.zbme{cursor:pointer;font:inherit}
+.zbhead .nvturn{font-size:clamp(17px,4.6vw,24px);line-height:1.05}
+.zbstage{position:relative;border:3px solid #000;box-shadow:6px 6px 0 #000;padding:10px 8px 12px;transition:background .6s}
+.zbstage.night{background:#141038 url(img/zb/night.webp) center/cover;background-image:url(img/zb/night.webp),radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 70% 12%,#fff 50%,transparent),radial-gradient(1px 1px at 40% 30%,#fff 50%,transparent),linear-gradient(#0B0826,#2A2160 70%,#1E3A2A)}
+.zbstage.day{background:#8FD3FF url(img/zb/day.webp) center/cover;background-image:url(img/zb/day.webp),linear-gradient(#8FD3FF,#CFEFFF 55%,#7BC96F 56%,#4E9F44)}
+.zbmsg{min-height:22px;margin:0 4px 8px;padding:6px 10px;background:rgba(255,255,255,.92);border:2px solid #000;border-radius:12px;font-weight:800;font-size:14px;line-height:1.3;box-shadow:2px 2px 0 #000}
+.zbmsg:empty{visibility:hidden}
+.zbgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 7px;padding-top:6px}
+.zbc{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 2px 6px;min-height:96px;border:3px solid #000;border-radius:0;background:#F4E3B5;box-shadow:3px 3px 0 #000;clip-path:polygon(50% 0,100% 14%,100% 100%,0 100%,0 14%);cursor:default;font:inherit;color:#111;transition:transform .12s,filter .2s,background .3s}
+.night .zbc{background:#5B4E9A;color:#fff}
+.zbc.can{cursor:pointer}
+.zbc.can:active{transform:scale(.95);filter:brightness(1.12)}
+.night .zbc.can{background:#7A6CC4}
+.zbc.sel{background:#FFD21F!important;color:#111!important;transform:translateY(-3px)}
+.zbc.me{outline:3px dashed #FF3EA5;outline-offset:2px}
+.zbc.dead{filter:grayscale(.85) blur(.3px);opacity:.6}
+.zbc:disabled{opacity:1}
+.zbc.dead:disabled{opacity:.6}
+.zbc.mate{box-shadow:0 0 0 3px #3DDC97,3px 3px 0 #000}
+.zbf{width:46px;height:46px;border-radius:50%;border:4px solid;box-shadow:0 0 0 2px #000;background-size:cover;background-position:center;flex:none}
+.zbnm{max-width:100%;box-sizing:border-box;padding:1px 4px;border:2px solid #000;font-size:11px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zbtag{position:absolute;right:2px;top:16px;font-size:16px;line-height:1}
+.zbx{position:absolute;left:50%;top:22px;transform:translateX(-50%);font-size:30px;line-height:1;filter:drop-shadow(1px 1px 0 #000)}
+.zbzp{position:absolute;left:3px;top:16px;font-size:18px}
+.zbok{position:absolute;left:3px;top:16px;font-size:16px}
+.zbq{display:block;max-width:100%;padding:2px 4px;white-space:normal;overflow-wrap:anywhere;background:#fff;color:#111;border:2px solid #000;border-radius:8px;font-size:11px;font-weight:800;line-height:1.2;animation:zbin .3s ease-out}
+.zbq .zbn{font-weight:900;-webkit-text-stroke:.2px #000}
+.zbv{display:flex;flex-wrap:wrap;justify-content:center;gap:1px}
+.zbv i{width:16px;height:16px;border-radius:50%;border:2px solid;box-shadow:0 0 0 1px #000;background-size:cover;background-position:center;animation:zbin .25s ease-out}
+@keyframes zbin{from{opacity:0;filter:blur(6px);transform:scale(1.15)}}
+.zbbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px auto 0}
+.zbbar button{min-height:52px;font-family:var(--display);font-size:19px;letter-spacing:.5px}
+.zbbar button:active{transform:scale(.95);filter:brightness(1.12)}
+.zbbar .zbgo{grid-column:1/-1;background:#E3262B;color:#fff}
+.zbbar .zbgo.on{background:#3DDC97;color:#111}
+#zbCancel{grid-column:1/-1;background:#fff}
+.zbchoose{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.zbchoose button{background:#FFD21F}
+.zbnotes{list-style:none;margin:10px auto 0;padding:8px 10px;background:#1B1440;color:#fff;border:3px solid #000;box-shadow:3px 3px 0 #34E3FF;font-weight:800;font-size:13px}
+.zbnotes li+li{margin-top:4px}
+.zbnotes .zbn{-webkit-text-stroke:.3px #000}
+.zbcard{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,8,30,.45);backdrop-filter:blur(6px) saturate(.8);-webkit-backdrop-filter:blur(6px) saturate(.8);z-index:5;cursor:pointer}
+.zbcard[hidden]{display:none}
+.zbcin{width:min(86%,340px);background:#FFFBEA;border:4px solid #000;box-shadow:7px 7px 0 #FF3EA5;padding:16px;text-align:center;animation:zbpop .32s cubic-bezier(.34,1.56,.64,1)}
+.zbcic{font-size:64px;line-height:1.1}
+.zbcin b{display:block;font-family:var(--display);font-size:30px;letter-spacing:1px;color:#E3262B;text-shadow:2px 2px 0 #000}
+.zbcin p{margin:6px 0;font-weight:800;font-size:15px;line-height:1.35}
+.zbcin small{display:block;margin-top:8px;color:#666;font-weight:800}
+#zbCardMates{font-weight:900}
+@keyframes zbpop{from{opacity:0;transform:scale(.3);filter:blur(6px)}}
+#zbTime.low{background:#E3262B;color:#fff;border-color:#fff}
+@media (max-width:420px){.zbgrid{gap:10px 4px}.zbf{width:40px;height:40px;border-width:3px}.zbc{min-height:88px;padding-top:14px}.zbbar button{font-size:17px}}
+@media (prefers-reduced-motion:reduce){.zbq,.zbv i,.zbcin{animation:none}.zbc,.zbstage{transition:none}}
+
 /* ---- dahi handi ---- */
 #dhWrap,.dhhead,#dhBtns{width:min(100%,48vh,540px)}
 #dhWrap{position:relative}
@@ -1018,7 +1074,7 @@ html,body{overscroll-behavior-y:none}   /* no pull-to-refresh: a reload would dr
       <div class="hwall" id="hWall"></div>
       <footer class="hfoot">
         <div class="hlinks"><a class="hlink coffee" id="btnCoffee" href="https://ko-fi.com/bastonarcade" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-cup"/></svg><span>Offrir un café au développeur</span></a><a class="hlink idea" id="btnIdea" href="mailto:contact@bastonarcade.com?subject=Id%C3%A9e%20de%20jeu%20pour%20Baston%20Arcade&body=Nom%20du%20jeu%20%3A%0A%0APrincipe%20en%20quelques%20lignes%20%3A%0A%0ANombre%20de%20joueurs%20%3A%0A%0AComment%20on%20joue%20(boutons%2C%20gestes)%20%3A%0A%0A---%0AEn%20envoyant%20cette%20id%C3%A9e%2C%20j'accepte%20les%20conditions%20des%20propositions%20d'id%C3%A9es%20%3A%20https%3A%2F%2Fbastonarcade.com%2Flegal.html"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg><span>Proposer une idée de jeu</span></a></div>
-        <details class="seolist"><summary>Les 23 jeux en détail</summary><ul><li><a href="jeux/gravats.html"><b>Gravats</b></a> : Empilez les pièces et effacez des lignes : chacune envoie des briques fendues chez les autres. Le dernier en jeu gagne.</li><li><a href="jeux/gardiens.html"><b>Les Gardiens</b></a> : Chacun garde son but, avec 5 vies. Arrêtez les ballons : le dernier gardien debout gagne.</li><li><a href="jeux/derby.html"><b>Derby</b></a> : Tracez les figures au doigt : plus c&#x27;est propre, plus votre cheval avance. Le premier à la ligne gagne.</li><li><a href="jeux/armada.html"><b>Armada</b></a> : Bataille navale sur une seule mer, chacun son tour. Le dernier bateau à flot gagne.</li><li><a href="jeux/tape-taupe.html"><b>Tape-taupe</b></a> : Tapez vite les taupes des autres quand elles sortent, jamais les vôtres. Premier à 20 points.</li><li><a href="jeux/curling.html"><b>Curling</b></a> : Lancez vos pierres vers la cible et frottez la glace pour les guider. Le plus proche du centre marque.</li><li><a href="jeux/chaises-musicales.html"><b>Chaises musicales</b></a> : Quand le disque s&#x27;arrête, touchez vite une chaise libre. Gare aux faux arrêts !</li><li><a href="jeux/code-secret.html"><b>Code secret</b></a> : Trouvez avant les autres le code secret de 4 couleurs, grâce à vos indices. Trois manches.</li><li><a href="jeux/kabaddi.html"><b>Kabaddi</b></a> : Attaquez en retenant votre souffle, touchez des défenseurs et rentrez chez vous à temps.</li><li><a href="jeux/balle-au-prisonnier.html"><b>Balle au prisonnier</b></a> : Ramassez, lancez, esquivez, attrapez. Chaque balle reçue coûte un cœur : le dernier debout gagne.</li><li><a href="jeux/chars.html"><b>Chars</b></a> : Deux par char, l&#x27;un pilote, l&#x27;autre tire, sans se parler. Le dernier char debout gagne.</li><li><a href="jeux/bergers.html"><b>Les bergers</b></a> : Ensemble, rabattez le troupeau dans l&#x27;enclos avant la nuit, et chassez les loups.</li><li><a href="jeux/drakkars.html"><b>Drakkars</b></a> : Deux drakkars font la course : chaque équipage rame en rythme avec le tambour, le plus synchro arrive le premier.</li><li><a href="jeux/bucherons.html"><b>Bûcherons</b></a> : Choisissez où tombe votre arbre, puis sciez-le proprement. N&#x27;écrasez rien !</li><li><a href="jeux/agility.html"><b>Agility</b></a> : Choisissez un chien et guidez-le sur le parcours : chaque obstacle a son geste. Le meilleur temps gagne.</li><li><a href="jeux/galop.html"><b>Galop</b></a> : Choisissez un cheval, placez-vous et dosez son énergie sur 3000 m. Le premier à la ligne gagne.</li><li><a href="jeux/meduse.html"><b>Méduse</b></a> : Lâchez vos naufragés sur le radeau qui tangue. Le plus haut, une fois posé, marque des points, et cinq fois plus quand passe l'Argus.</li><li><a href="jeux/blob.html"><b>Blob</b></a> : Tracez où votre blob doit pousser dans la boîte de Petri, prenez les flocons d'avoine et envahissez les autres. Le plus grand gagne.</li><li><a href="jeux/grand-prix.html"><b>Grand Prix Baston</b></a> : Course de voitures vue du dessus : pilotez, dosez l'essence, passez aux stands et percutez les autres. Deux tours, cinq voitures.</li><li><a href="jeux/atelier-de-leonard.html"><b>L'Atelier de Léonard</b></a> : En équipe, coloriez trois tableaux de Léonard de Vinci tirés au sort, 30 secondes chacun, avec chacun vos pots de couleur.</li><li><a href="jeux/minotaure.html"><b>Le Minotaure</b></a> : Un joueur est le Minotaure et voit tout le labyrinthe. Les autres fuient à la lueur d'une torche : sortez avant la fin, ou il vous attrape.</li><li><a href="jeux/carrom.html"><b>Carrom</b></a> : Le billard indien à pichenettes : envoyez le palet, rentrez les pions dans les coins. Blanc 1 point, noir 2, la reine rouge 5.</li><li><a href="jeux/dahi-handi.html"><b>Dahi Handi</b></a> : Une pyramide humaine en équipe : chacun garde son étage bien droit pendant que le petit grimpe casser le pot. Un étage qui penche trop, et tout s'écroule.</li></ul><p>Tous les jeux sont gratuits, sans compte, sans application et sans publicité. Créez un salon, vos amis scannent le QR code ou tapent le code, et c'est parti. Seul, vous jouez contre des robots.</p></details>
+        <details class="seolist"><summary>Les 24 jeux en détail</summary><ul><li><a href="jeux/gravats.html"><b>Gravats</b></a> : Empilez les pièces et effacez des lignes : chacune envoie des briques fendues chez les autres. Le dernier en jeu gagne.</li><li><a href="jeux/gardiens.html"><b>Les Gardiens</b></a> : Chacun garde son but, avec 5 vies. Arrêtez les ballons : le dernier gardien debout gagne.</li><li><a href="jeux/derby.html"><b>Derby</b></a> : Tracez les figures au doigt : plus c&#x27;est propre, plus votre cheval avance. Le premier à la ligne gagne.</li><li><a href="jeux/armada.html"><b>Armada</b></a> : Bataille navale sur une seule mer, chacun son tour. Le dernier bateau à flot gagne.</li><li><a href="jeux/tape-taupe.html"><b>Tape-taupe</b></a> : Tapez vite les taupes des autres quand elles sortent, jamais les vôtres. Premier à 20 points.</li><li><a href="jeux/curling.html"><b>Curling</b></a> : Lancez vos pierres vers la cible et frottez la glace pour les guider. Le plus proche du centre marque.</li><li><a href="jeux/chaises-musicales.html"><b>Chaises musicales</b></a> : Quand le disque s&#x27;arrête, touchez vite une chaise libre. Gare aux faux arrêts !</li><li><a href="jeux/code-secret.html"><b>Code secret</b></a> : Trouvez avant les autres le code secret de 4 couleurs, grâce à vos indices. Trois manches.</li><li><a href="jeux/kabaddi.html"><b>Kabaddi</b></a> : Attaquez en retenant votre souffle, touchez des défenseurs et rentrez chez vous à temps.</li><li><a href="jeux/balle-au-prisonnier.html"><b>Balle au prisonnier</b></a> : Ramassez, lancez, esquivez, attrapez. Chaque balle reçue coûte un cœur : le dernier debout gagne.</li><li><a href="jeux/chars.html"><b>Chars</b></a> : Deux par char, l&#x27;un pilote, l&#x27;autre tire, sans se parler. Le dernier char debout gagne.</li><li><a href="jeux/bergers.html"><b>Les bergers</b></a> : Ensemble, rabattez le troupeau dans l&#x27;enclos avant la nuit, et chassez les loups.</li><li><a href="jeux/drakkars.html"><b>Drakkars</b></a> : Deux drakkars font la course : chaque équipage rame en rythme avec le tambour, le plus synchro arrive le premier.</li><li><a href="jeux/bucherons.html"><b>Bûcherons</b></a> : Choisissez où tombe votre arbre, puis sciez-le proprement. N&#x27;écrasez rien !</li><li><a href="jeux/agility.html"><b>Agility</b></a> : Choisissez un chien et guidez-le sur le parcours : chaque obstacle a son geste. Le meilleur temps gagne.</li><li><a href="jeux/galop.html"><b>Galop</b></a> : Choisissez un cheval, placez-vous et dosez son énergie sur 3000 m. Le premier à la ligne gagne.</li><li><a href="jeux/meduse.html"><b>Méduse</b></a> : Lâchez vos naufragés sur le radeau qui tangue. Le plus haut, une fois posé, marque des points, et cinq fois plus quand passe l'Argus.</li><li><a href="jeux/blob.html"><b>Blob</b></a> : Tracez où votre blob doit pousser dans la boîte de Petri, prenez les flocons d'avoine et envahissez les autres. Le plus grand gagne.</li><li><a href="jeux/grand-prix.html"><b>Grand Prix Baston</b></a> : Course de voitures vue du dessus : pilotez, dosez l'essence, passez aux stands et percutez les autres. Deux tours, cinq voitures.</li><li><a href="jeux/atelier-de-leonard.html"><b>L'Atelier de Léonard</b></a> : En équipe, coloriez trois tableaux de Léonard de Vinci tirés au sort, 30 secondes chacun, avec chacun vos pots de couleur.</li><li><a href="jeux/minotaure.html"><b>Le Minotaure</b></a> : Un joueur est le Minotaure et voit tout le labyrinthe. Les autres fuient à la lueur d'une torche : sortez avant la fin, ou il vous attrape.</li><li><a href="jeux/carrom.html"><b>Carrom</b></a> : Le billard indien à pichenettes : envoyez le palet, rentrez les pions dans les coins. Blanc 1 point, noir 2, la reine rouge 5.</li><li><a href="jeux/colonie-zombie.html"><b>Colonie Zombie</b></a> : Deux zombies se cachent parmi les dix campeurs. La nuit, ils mordent ; le jour, le camp vote pour en enfermer un. Tout le monde peut mentir !</li><li><a href="jeux/dahi-handi.html"><b>Dahi Handi</b></a> : Une pyramide humaine en équipe : chacun garde son étage bien droit pendant que le petit grimpe casser le pot. Un étage qui penche trop, et tout s'écroule.</li></ul><p>Tous les jeux sont gratuits, sans compte, sans application et sans publicité. Créez un salon, vos amis scannent le QR code ou tapent le code, et c'est parti. Seul, vous jouez contre des robots.</p></details>
         <p class="legal"><a href="legal.html">Mentions légales et confidentialité</a> · <a href="https://chariftribak.itch.io/bastonarcade" target="_blank" rel="noopener">Aussi sur itch.io</a></p>
       </footer>
       <div class="strip" id="gameStrip" aria-label="Les jeux"><div class="striprun" id="gameStripRun"></div></div>
@@ -1122,6 +1178,7 @@ html,body{overscroll-behavior-y:none}   /* no pull-to-refresh: a reload would dr
       <button data-g="mino" aria-pressed="false"><img src="img/t/mino.webp" alt="" width="360" height="270" loading="lazy" decoding="async"><span>Le Minotaure</span></button>
       <button data-g="carrom" aria-pressed="false"><img src="img/t/carrom.webp" alt="" width="360" height="270" loading="lazy" decoding="async"><span>Carrom</span></button>
       <button data-g="dahi" aria-pressed="false"><img src="img/t/dahi.webp" alt="" width="360" height="270" loading="lazy" decoding="async"><span>Dahi Handi</span></button>
+      <button data-g="zombie" aria-pressed="false"><img src="img/t/zombie.webp" alt="" width="360" height="270" loading="lazy" decoding="async"><span>Colonie Zombie</span></button>
     </div>
     </div>
     <div class="lobbyfoot">
@@ -1486,6 +1543,26 @@ html,body{overscroll-behavior-y:none}   /* no pull-to-refresh: a reload would dr
   </div>
 </section>
 
+<!-- COLONIE ZOMBIE -->
+<section id="scrZombie" hidden>
+  <div class="naval">
+    <div class="nvhead zbhead"><div class="nvturn" id="zbHead">Colonie Zombie</div><div class="dkchips"><button class="cuend zbme" id="zbMe" aria-label="Voir mon rôle">…</button><span class="cuend" id="zbDay">🌙 1</span><span class="cuend" id="zbTime">⏱ 0</span></div></div>
+    <div class="zbstage night" id="zbStage">
+      <div class="zbmsg" id="zbMsg" aria-live="polite"></div>
+      <div class="zbgrid" id="zbGrid" aria-label="Les tentes du camp"></div>
+      <div class="toast pm" id="zbToast" aria-live="polite"></div>
+      <div class="zbcard" id="zbCard" hidden role="dialog" aria-label="Votre rôle"><div class="zbcin"><div class="zbcic" id="zbCardIc"></div><b id="zbCardName"></b><p id="zbCardTxt"></p><div id="zbCardMates"></div><small>Touchez pour fermer</small></div></div>
+    </div>
+    <div class="zbbar" id="zbBar" hidden>
+      <button id="zbB_acc">👉 Accuser</button><button id="zbB_notme">🙅 Pas moi !</button><button id="zbB_lamp">🔦 J'ai éclairé…</button><button id="zbB_track">👣 J'ai surveillé…</button><button id="zbB_ready" class="zbgo">✋ On vote !</button>
+      <button id="zbCancel" hidden>✖ Annuler</button>
+      <div class="zbchoose" id="zbChoose" hidden><button id="zbYes">🧟 Un zombie là</button><button id="zbNo">✅ Personne</button></div>
+    </div>
+    <ul class="zbnotes" id="zbNotes" hidden aria-label="Mes indices de la nuit"></ul>
+    <div class="hint ctlhelp" id="zbHelp"></div>
+  </div>
+</section>
+
 <!-- L'ATELIER DE LÉONARD -->
 <section id="scrLeo" hidden>
   <div class="naval">
@@ -1615,6 +1692,7 @@ html,body{overscroll-behavior-y:none}   /* no pull-to-refresh: a reload would dr
       <button data-f="mino" aria-pressed="false">Minotaure</button>
       <button data-f="carrom" aria-pressed="false">Carrom</button>
       <button data-f="dahi" aria-pressed="false">Dahi Handi</button>
+      <button data-f="zombie" aria-pressed="false">Colonie Zombie</button>
       <button data-f="agility" aria-pressed="false">Agility</button>
       <button data-f="galop" aria-pressed="false">Galop</button>
     </div>
@@ -1759,9 +1837,10 @@ let D = null;                   // derby state
 let NV = null, HN = null;       // armada: my view / host's full map
 let BOT = null;                  // host-side robot when someone plays alone
 let ML = null, HM = null;       // tape-taupe: my view / host referee
-const GAME_NAMES = { tetris:'Gravats', pong:'Les Gardiens', derby:'Derby', naval:'Armada', mole:'Tape-taupe', curling:'Curling', chairs:'Chaises musicales', master:'Code secret', kabaddi:'Kabaddi', dodge:'Balle au prisonnier', tank:'Chars', sheep:'Les bergers', drakkar:'Drakkars', lumber:'Bûcherons', agility:'Agility', galop:'Galop', meduse:'Méduse', racer:'Grand Prix Baston', blob:'Blob', leo:'L\'Atelier de Léonard', mino:'Le Minotaure' , carrom:'Carrom' , dahi:'Dahi Handi' };
+const GAME_NAMES = { zombie:'Colonie Zombie', tetris:'Gravats', pong:'Les Gardiens', derby:'Derby', naval:'Armada', mole:'Tape-taupe', curling:'Curling', chairs:'Chaises musicales', master:'Code secret', kabaddi:'Kabaddi', dodge:'Balle au prisonnier', tank:'Chars', sheep:'Les bergers', drakkar:'Drakkars', lumber:'Bûcherons', agility:'Agility', galop:'Galop', meduse:'Méduse', racer:'Grand Prix Baston', blob:'Blob', leo:'L\'Atelier de Léonard', mino:'Le Minotaure' , carrom:'Carrom' , dahi:'Dahi Handi' };
 // the gist in two lines, for the rules slides before a game (the full text stays on the game card)
 const GAME_SHORT = {
+  zombie:'Deux zombies se cachent parmi les dix campeurs. La nuit, ils mordent ; le jour, le camp vote pour en enfermer un. Tout le monde peut mentir !',
   tetris:'Empilez les pièces et effacez des lignes : chacune envoie des briques fendues chez les autres. Le dernier en jeu gagne.',
   pong:'Chacun garde son but, avec 5 vies. Arrêtez les ballons : le dernier gardien debout gagne.',
   derby:'Tracez les figures au doigt : plus c\'est propre, plus votre cheval avance. Le premier à la ligne gagne.',
@@ -1788,6 +1867,7 @@ const GAME_SHORT = {
 };
 // the game intro: a little story under the picture, then the idea of the game in one sentence
 const GAME_STORY = {
+  zombie:'Colonie de vacances, au bord du lac. Depuis deux nuits, des campeurs se réveillent bizarres… Deux d\'entre vous sont devenus des zombies, et ils font semblant d\'être normaux.',
   tetris:'Le chantier d\'en face déverse ses gravats dans votre cour. Vous empilez, vous déblayez, et vous renvoyez les débris chez les voisins.',
   pong:'Tournoi de gardiens de but sur un terrain qui a autant de côtés que de joueurs. Les ballons arrivent de partout.',
   derby:'Jour de derby à l\'hippodrome : les chevaux ne galopent que si leur jockey dessine juste.',
@@ -1813,6 +1893,7 @@ const GAME_STORY = {
   racer:'Grand Prix Baston, deux tours, cinq voitures, et un règlement qui autorise les coups de pare-chocs. Les stands sont ouverts.'
 };
 const GAME_IDEA = {
+  zombie:'Campeurs : démasquer et enfermer les deux zombies. Zombies : mordre jusqu\'à être aussi nombreux que les campeurs.',
   tetris:'Compléter des lignes pour envoyer des briques fendues chez les autres, et faire éclater celles qu\'on vous envoie pour les leur retourner. Le dernier qui n\'est pas enseveli gagne.',
   pong:'Protéger son but, renvoyer les ballons vers les buts des autres et garder ses 5 vies plus longtemps que tout le monde.',
   derby:'Retracer chaque figure vite et proprement, en restant au centre de la bande : un trait précis fait avancer plus loin qu\'un gribouillis rapide.',
@@ -1838,6 +1919,7 @@ const GAME_IDEA = {
   racer:'Prendre les virages sans glisser, brûler son essence au bon moment, s\'arrêter aux stands quand il faut, et frapper les autres avant qu\'ils vous frappent.'
 };
 const GAME_DESC = {
+  zombie:'Un jeu de rôles cachés à 10 en colonie de vacances, joué entre amis et robots. Deux zombies mordent la nuit ; la Lampe torche, la Trousse de secours et le Pisteur cherchent des indices ; le jour, chacun annonce ce qu\'il a vu (vrai ou faux) et le camp vote pour enfermer un suspect.',
   tetris:'Empilez des pièces de 2, 3 et 5 briques. Chaque ligne effacée envoie des briques fendues à vos adversaires. Effacez une ligne collée à une brique fendue : elle éclate et repart chez son expéditeur.',
   pong:'Chaque joueur garde un but avec 5 vies. Le terrain suit le nombre de joueurs : carré à 2, hexagone à 3, octogone à 4, décagone à 5. Deux ballons à partir de 3 joueurs. Le but d\'un joueur éliminé se ferme.',
   mole:'Chacun a 8 taupes, placées au hasard dans le pré et reconnaissables à leur couleur et à leur accessoire. Elles sortent une à une, vite : la première personne à taper une taupe d\'un autre gagne 1 point ; une taupe que personne ne tape rapporte 1 point à son propriétaire. Vos propres taupes ne se tapent pas. Premier à 20 points.',
@@ -1869,7 +1951,7 @@ const cleanName = s => String(s || '').replace(/[\u0000-\u001f<>]/g,'').trim().s
 // names shown to everyone in the public list: anything that looks like a link or an address is replaced
 const publicName = s => { const n = cleanName(s); return /https?|www|\.\s*[a-z]{2,}|@|\/\/|discord|t\.me|bit\.ly/i.test(n) ? (LANG === 'en' ? 'Player' : 'Joueur') : n; };
 const genCode = () => { const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let s=''; for(let i=0;i<4;i++) s+=a[Math.floor(Math.random()*a.length)]; return s; };
-const show = id => { for (const s of ['scrMenu','scrStats','scrLobby','scrGame','scrPong','scrDerby','scrNaval','scrMole','scrCurl','scrChairs','scrMaster','scrKabaddi','scrDodge','scrTank','scrSheep','scrDrakkar','scrLumber','scrAgility','scrGalop','scrMeduse','scrBlob','scrLeo','scrRacer','scrMino','scrCarrom','scrDahi']) $(s).hidden = s !== id; if (id === 'scrKabaddi') try { window.scrollTo(0, 0); } catch(_){} document.documentElement.classList.toggle('joyon', ['scrKabaddi','scrDodge','scrTank','scrSheep'].includes(id)); };
+const show = id => { for (const s of ['scrMenu','scrZombie','scrStats','scrLobby','scrGame','scrPong','scrDerby','scrNaval','scrMole','scrCurl','scrChairs','scrMaster','scrKabaddi','scrDodge','scrTank','scrSheep','scrDrakkar','scrLumber','scrAgility','scrGalop','scrMeduse','scrBlob','scrLeo','scrRacer','scrMino','scrCarrom','scrDahi']) $(s).hidden = s !== id; if (id === 'scrKabaddi') try { window.scrollTo(0, 0); } catch(_){} document.documentElement.classList.toggle('joyon', ['scrKabaddi','scrDodge','scrTank','scrSheep'].includes(id)); };
 const store = { get(k){ try { return localStorage.getItem(k); } catch(_) { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(_){} } };
 
 $('nameIn').value = store.get('tm-name') || ((LANG === 'en' ? 'Player' : 'Joueur') + Math.floor(Math.random()*90+10));
@@ -1890,9 +1972,9 @@ $('btnMultiBack').onclick = () => { menuView(false); menuHint(''); };
 const HOME_CAT = { tetris:'refl', pong:'refl', mole:'refl', chairs:'refl', dodge:'refl', lumber:'refl', meduse:'refl', blob:'refl',
   naval:'tete', master:'tete', carrom:'tete', curling:'tete', mino:'tete',
   derby:'course', agility:'course', galop:'course', racer:'course',
-  sheep:'coop', dahi:'coop', leo:'coop', tank:'equipe', drakkar:'equipe', kabaddi:'equipe' };
+  sheep:'coop', dahi:'coop', leo:'coop', zombie:'equipe', tank:'equipe', drakkar:'equipe', kabaddi:'equipe' };
 const HOME_CAT_NAME = { refl:'Réflexes', tete:'Réflexion', course:'Course', coop:'Coop', equipe:'Équipes' };
-const HOME_NEW = { carrom:'2026-11-15', dahi:'2026-11-15' };          // shown as new for 30 days
+const HOME_NEW = { carrom:'2026-11-15', dahi:'2026-11-15', zombie:'2026-12-14' };          // shown as new for 30 days
 const HOME_FILTERS = [['all', 'Tous'], ['team', 'En équipe'], ['course', 'Courses'], ['tete', 'Réflexion'], ['refl', 'Réflexes'], ['new', 'Nouveaux']];
 let homeFilter = 'all';
 const isNewGame = g => HOME_NEW[g] && (Date.now() - Date.parse(HOME_NEW[g])) < 30*864e5;
@@ -2064,7 +2146,7 @@ function soloCreate(){
 }
 // arriving from a game's page (?jeu=galop): once the room (or the solo game) is open, that game's card opens
 const GAME_SLUGS = { gravats:'tetris', gardiens:'pong', armada:'naval', 'tape-taupe':'mole', 'chaises-musicales':'chairs', 'code-secret':'master',
-  'balle-au-prisonnier':'dodge', chars:'tank', bergers:'sheep', drakkars:'drakkar', bucherons:'lumber', 'grand-prix':'racer', 'atelier-de-leonard':'leo', minotaure:'mino', 'carrom':'carrom', 'dahi-handi':'dahi' };
+  'balle-au-prisonnier':'dodge', chars:'tank', bergers:'sheep', drakkars:'drakkar', bucherons:'lumber', 'grand-prix':'racer', 'atelier-de-leonard':'leo', minotaure:'mino', 'carrom':'carrom', 'dahi-handi':'dahi', 'colonie-zombie':'zombie' };
 let PENDING_GAME = null, PENDING_MODE = '';
 (() => {
   let g = null; try { const q = new URLSearchParams(location.search); g = (q.get('jeu') || '').trim().toLowerCase(); PENDING_MODE = /^(solo|salon)$/.test(q.get('mode') || '') ? q.get('mode') : ''; } catch(_){}
@@ -2271,7 +2353,7 @@ function hostDrop(conn){
   net.conns.delete(id);
   if (phase === 'lobby'){ const p = players.find(x => x.id === id); players = players.filter(p => p.id !== id); if (VOTES[id]){ delete VOTES[id]; broadcast({ t:'votes', v:VOTES }); } sendLobby(false); briefCheck(); if (BR) briefStatus(); if (p) chatSys(p.name + ' a quitté le salon'); return; }
   if (H && H.alive.has(id)){
-    if (H.game === 'dahi') dahiDrop(id); else if (H.game === 'carrom') carromDrop(id); else if (H.game === 'pong') pongDrop(id); else if (H.game === 'curling') curlDrop(id); else if (H.game === 'chairs') chairsDrop(id); else if (H.game === 'master') masterDrop(id); else if (H.game === 'kabaddi') kabaddiDrop(id); else if (H.game === 'dodge') dodgeDrop(id); else if (H.game === 'tank') tankDrop(id); else if (H.game === 'sheep') sheepDrop(id); else if (H.game === 'drakkar') drakkarDrop(id); else if (H.game === 'lumber') lumberDrop(id); else if (H.game === 'agility') agilityDrop(id); else if (H.game === 'galop') galopDrop(id); else if (H.game === 'meduse') meduseDrop(id); else if (H.game === 'blob') blobDrop(id); else if (H.game === 'leo') leoDrop(id); else if (H.game === 'mino') minoDrop(id); else if (H.game === 'racer') racerDrop(id); else if (H.game === 'derby') derbyDrop(id); else if (H.game === 'naval') navalDrop(id); else if (H.game === 'mole') moleDrop(id); else hostHandle(id, { t:'dead', left:true });
+    if (H.game === 'zombie') zombieDrop(id); else if (H.game === 'dahi') dahiDrop(id); else if (H.game === 'carrom') carromDrop(id); else if (H.game === 'pong') pongDrop(id); else if (H.game === 'curling') curlDrop(id); else if (H.game === 'chairs') chairsDrop(id); else if (H.game === 'master') masterDrop(id); else if (H.game === 'kabaddi') kabaddiDrop(id); else if (H.game === 'dodge') dodgeDrop(id); else if (H.game === 'tank') tankDrop(id); else if (H.game === 'sheep') sheepDrop(id); else if (H.game === 'drakkar') drakkarDrop(id); else if (H.game === 'lumber') lumberDrop(id); else if (H.game === 'agility') agilityDrop(id); else if (H.game === 'galop') galopDrop(id); else if (H.game === 'meduse') meduseDrop(id); else if (H.game === 'blob') blobDrop(id); else if (H.game === 'leo') leoDrop(id); else if (H.game === 'mino') minoDrop(id); else if (H.game === 'racer') racerDrop(id); else if (H.game === 'derby') derbyDrop(id); else if (H.game === 'naval') navalDrop(id); else if (H.game === 'mole') moleDrop(id); else hostHandle(id, { t:'dead', left:true });
   }
 }
 
@@ -2339,6 +2421,7 @@ function hostLaunch(){
   if (gameKind === 'mino') return minoHostStart();
   if (gameKind === 'carrom') return carromHostStart();
   if (gameKind === 'dahi') return dahiHostStart();
+  if (gameKind === 'zombie') return zombieHostStart();
   if (gameKind === 'racer') return racerHostStart();
   unannounce();                                   // a started game leaves the public list at once
   broadcast({ t:'start', players, game:gameKind, seed:Math.floor(Math.random() * 2**31) });
@@ -2402,6 +2485,14 @@ function hostHandle(id, m){
     carromMove(id, m.u);
   } else if (m.t === 'cm_shot'){
     carromShoot(id, m.u, m.a, m.p);
+  } else if (m.t === 'zb_act'){
+    zbAct(id, m);
+  } else if (m.t === 'zb_claim'){
+    zbClaim(id, m);
+  } else if (m.t === 'zb_ready'){
+    zbReady(id);
+  } else if (m.t === 'zb_vote'){
+    zbVoteIn(id, m.a);
   } else if (m.t === 'dh_in'){
     dahiInput(id, m.d);
   } else if (m.t === 'mn_in'){
@@ -2484,9 +2575,9 @@ function clientRecv(m){
       players = (Array.isArray(m.players) ? m.players : []).slice(0, MAXP).filter(p => p && typeof p.id === 'string').map(p => ({ ...p, id:p.id.slice(0, 12), name:cleanName(p.name), color:PALETTE.includes(p.color) ? p.color : '#888' }));
       if (m.you) me.id = m.you;
       if (net && !net.solo && !me.host) try { sessionStorage.setItem('ba-room', net.code); } catch(_){}   // after an accidental reload, come straight back
-      if (['tetris','pong','derby','naval','mole','curling','chairs','master','kabaddi','dodge','tank','sheep','drakkar','lumber','agility','galop','meduse','blob','racer','leo','mino','carrom','dahi','carrom','dahi'].includes(m.game)) gameKind = m.game;
+      if (['tetris','pong','derby','naval','mole','curling','chairs','master','kabaddi','dodge','tank','sheep','drakkar','lumber','agility','galop','meduse','blob','racer','leo','mino','carrom','dahi','zombie'].includes(m.game)) gameKind = m.game;
       if (phase === 'menu' || phase === 'lobby' || m.back){
-        phase = 'lobby'; $('scrEnd').hidden = true; G = null; PG = null; D = null; NV = null; ML = null; CU = null; MC = null; MM = null; KB = null; DB = null; TK = null; SHV = null; DK = null; if (LJ){ LJ = null; sawStop(); } AG = null; GP = null; MD = null; BL = null; RC = null; LA = null; MN = null; CM = null; DH = null; cur = null; show('scrLobby'); renderLobby();
+        phase = 'lobby'; $('scrEnd').hidden = true; G = null; PG = null; D = null; NV = null; ML = null; CU = null; MC = null; MM = null; KB = null; DB = null; TK = null; SHV = null; DK = null; if (LJ){ LJ = null; sawStop(); } AG = null; GP = null; MD = null; BL = null; RC = null; LA = null; MN = null; CM = null; DH = null; ZB = null; HZ = null; cur = null; show('scrLobby'); renderLobby();
       }
       break;
     case 'nv_start': startNaval(m); break;
@@ -2519,6 +2610,7 @@ function clientRecv(m){
     case 'rc_pick': case 'rc_picks': case 'rc_round': case 'rc_go': case 'rc_s': case 'rc_ev': case 'rc_res': racerRecv(m); break;
     case 'cm_turn': case 'cm_pos': case 'cm_go': case 'cm_s': case 'cm_in': case 'cm_res': case 'cm_skip': carromRecv(m); break;
     case 'dh_go': case 'dh_s': case 'dh_ev': dahiRecv(m); break;
+    case 'zb_role': case 'zb_ph': case 'zb_zpick': case 'zb_res': case 'zb_claim': case 'zb_ready': case 'zb_votes': zombieRecv(m); break;
     case 'mn_go': case 'mn_s': case 'mn_ev': case 'mn_res': minoRecv(m); break;
     case 'gp_pick': case 'gp_race': case 'gp_go': case 'gp_s': case 'gp_fin': case 'gp_photo': galopRecv(m); break;
     case 'brief': if (phase === 'lobby') openBrief(m.game, m.ready); break;
@@ -2526,7 +2618,7 @@ function clientRecv(m){
     case 'peek': if (!me.host){ PEEK = GAME_NAMES[m.g] ? m.g : null; renderVotes(); } break;
     case 'brief_st': if (BR){ BR.ready = new Set(m.ready || []); briefStatus(); } break;
     case 'brief_off': closeBrief(); break;
-    case 'start': closeGameSheet(); closeBrief(); PEEK = null; VOTES = {}; $('colPick').hidden = true; if (m.game === 'galop') startGalop(m); else if (m.game === 'meduse') startMeduse(m); else if (m.game === 'blob') startBlob(m); else if (m.game === 'leo') startLeo(m); else if (m.game === 'mino') startMino(m); else if (m.game === 'carrom') startCarrom(m); else if (m.game === 'dahi') startDahi(m); else if (m.game === 'racer') startRacer(m); else if (m.game === 'agility') startAgility(m); else if (m.game === 'lumber') startLumber(m); else if (m.game === 'drakkar') startDrakkar(m); else if (m.game === 'sheep') startSheep(m); else if (m.game === 'tank') startTank(m); else if (m.game === 'dodge') startDodge(m); else if (m.game === 'kabaddi') startKabaddi(m); else if (m.game === 'master') startMaster(m); else if (m.game === 'chairs') startChairs(m); else if (m.game === 'curling') startCurling(m); else if (m.game === 'pong') startPong(m.players); else if (m.game === 'derby') startDerby(m.players, m.seed|0); else startGame(m.players); break;
+    case 'start': closeGameSheet(); closeBrief(); PEEK = null; VOTES = {}; $('colPick').hidden = true; if (m.game === 'galop') startGalop(m); else if (m.game === 'meduse') startMeduse(m); else if (m.game === 'blob') startBlob(m); else if (m.game === 'leo') startLeo(m); else if (m.game === 'mino') startMino(m); else if (m.game === 'carrom') startCarrom(m); else if (m.game === 'dahi') startDahi(m); else if (m.game === 'zombie') startZombie(m); else if (m.game === 'racer') startRacer(m); else if (m.game === 'agility') startAgility(m); else if (m.game === 'lumber') startLumber(m); else if (m.game === 'drakkar') startDrakkar(m); else if (m.game === 'sheep') startSheep(m); else if (m.game === 'tank') startTank(m); else if (m.game === 'dodge') startDodge(m); else if (m.game === 'kabaddi') startKabaddi(m); else if (m.game === 'master') startMaster(m); else if (m.game === 'chairs') startChairs(m); else if (m.game === 'curling') startCurling(m); else if (m.game === 'pong') startPong(m.players); else if (m.game === 'derby') startDerby(m.players, m.seed|0); else startGame(m.players); break;
     case 'dr': derbyRemote(m); break;
     case 'ps': pongState(m); break;
     case 'pg': pongGoalFx(m.side|0); break;
@@ -2823,6 +2915,8 @@ function showEnd(ranking, game){
   if (G) G.p = null;
   if (PG) PG.ph = 'over';
   const pong = game === 'pong', derby = game === 'derby', naval = game === 'naval', mole = game === 'mole', curl = game === 'curling', chairs = game === 'chairs', master = game === 'master', kab = game === 'kabaddi', dodge = game === 'dodge', tank = game === 'tank', coop = game === 'sheep', viking = game === 'drakkar', lumber = game === 'lumber', agil = game === 'agility', galop = game === 'galop', medu = game === 'meduse', blob = game === 'blob', racer = game === 'racer', leo = game === 'leo', mino = game === 'mino', carr = game === 'carrom', dahi = game === 'dahi';
+  const zomb = game === 'zombie';
+  if (ZB){ ZB.over = true; }
   if (ML) ML.over = true;
   if (NV) NV.over = true;
   if (D) D.over = true;
@@ -2839,10 +2933,10 @@ function showEnd(ranking, game){
   if (GP) GP.over = true;
   if (MD){ MD.over = true; MD.ph = 'end'; }
   const hd = $('rankHead'); hd.textContent = '';
-  for (const h of ['#','Joueur', ...(dahi ? ['Étage','Équilibre','Chutes'] : carr ? ['Points','Blancs','Noirs','Reine'] : mino ? ['Rôle','Résultat','Temps'] : leo ? ['Peint juste','Débordé','Coups de pinceau'] : racer ? ['Temps','Meilleur tour','Frappes','Encaissées'] : blob ? ['Surface','Flocons','Volé','Miettes'] : medu ? ['Points','Au sommet','Lâchés','À l\'eau'] : galop ? ['Cheval','Temps','Écart'] : agil ? ['Temps','Fautes','Total'] : lumber ? ['Points','Précision','Manches'] : viking ? ['Rôle','Coups','Synchro'] : coop ? ['Manches','Moutons','Ouaf'] : tank ? ['Char','Rôle','Touches'] : dodge ? ['Vies','Touches','Arrêts'] : kab ? ['Points','Raids réussis','Plaquages'] : master ? ['Points','Trouvés','Essais'] : chairs ? ['Vies','Chaises','Réflexe'] : curl ? ['Points','Maison','Meilleure'] : pong ? ['Vies','Arrêts'] : derby ? ['Figures','Distance','Temps'] : naval ? ['Tirs','Touchés','À flot'] : mole ? ['Points','Tapées','Échappées'] : ['Lignes','Briques','Score'])]){
+  for (const h of ['#','Joueur', ...(zomb ? ['Rôle','Camp','Fin'] : dahi ? ['Étage','Équilibre','Chutes'] : carr ? ['Points','Blancs','Noirs','Reine'] : mino ? ['Rôle','Résultat','Temps'] : leo ? ['Peint juste','Débordé','Coups de pinceau'] : racer ? ['Temps','Meilleur tour','Frappes','Encaissées'] : blob ? ['Surface','Flocons','Volé','Miettes'] : medu ? ['Points','Au sommet','Lâchés','À l\'eau'] : galop ? ['Cheval','Temps','Écart'] : agil ? ['Temps','Fautes','Total'] : lumber ? ['Points','Précision','Manches'] : viking ? ['Rôle','Coups','Synchro'] : coop ? ['Manches','Moutons','Ouaf'] : tank ? ['Char','Rôle','Touches'] : dodge ? ['Vies','Touches','Arrêts'] : kab ? ['Points','Raids réussis','Plaquages'] : master ? ['Points','Trouvés','Essais'] : chairs ? ['Vies','Chaises','Réflexe'] : curl ? ['Points','Maison','Meilleure'] : pong ? ['Vies','Arrêts'] : derby ? ['Figures','Distance','Temps'] : naval ? ['Tirs','Touchés','À flot'] : mole ? ['Points','Tapées','Échappées'] : ['Lignes','Briques','Score'])]){
     const th = document.createElement('th'); th.textContent = h; hd.append(th);
   }
-  $('rankNote').textContent = dahi ? '« Étage » : 1 en bas. « Équilibre » : part du temps où votre étage était bien droit. « Chutes » : fois où votre étage a fait tomber la pyramide.' : carr ? '« Points » : blanc 1, noir 2, reine couverte 5, moins 1 par faute (palet tombé). Les colonnes comptent les pions rentrés.' : mino ? '« Temps » : moment de la sortie, ou temps tenu avant d\'être attrapé. Le Minotaure gagne s\'il attrape tout le monde ; sinon, ceux qui sont sortis gagnent.' : leo ? '« Peint juste » : part des tableaux peinte de la bonne couleur par cet apprenti (total des tableaux). « Débordé » : part peinte de la mauvaise couleur. La commande est validée si la moyenne des tableaux atteint ' + LA_OK + ' %.' : racer ? '« Temps » : temps de course (– si pas arrivé). « Meilleur tour » : le tour le plus rapide. « Frappes » : coups réussis. « Encaissées » : coups reçus.' : blob ? '« Surface » : part de la boîte couverte à la fin. « Flocons » : gros flocons tenus. « Volé » : morceaux pris aux autres blobs. « Miettes » : miettes mangées.' : medu ? '« Points » : 1 par seconde au sommet, 5 pendant le passage de l\'Argus. « Au sommet » : temps passé tout en haut. « Lâchés » : naufragés lâchés. « À l\'eau » : naufragés tombés à la mer.' : galop ? '« Écart » : retard sur le vainqueur à l\'arrivée, en secondes. Les chevaux des robots sont classés avec les autres.' : agil ? '« Total » : temps du parcours plus 5 s par faute. Un chien qui n\'a pas fini est classé après les autres.' : lumber ? '« Précision » : moyenne de vos coupes. « Manches » : manches finies sans rien écraser. Un joueur qui écrase quelque chose est éliminé.' : viking ? 'Deux drakkars, deux équipages. « Synchro » : coups de rame donnés en rythme avec le tambour.' : coop ? 'Partie en équipe : tout le monde partage le score. « Moutons » : moutons rentrés au total, « Ouaf » : aboiements.' : tank ? 'Les deux membres d\'un équipage partagent la même place. « Touches » : obus du canonnier qui ont fait mouche.' : dodge ? '« Touches » : balles qui ont atteint un adversaire. « Arrêts » : balles attrapées.' : kab ? '« Raids réussis » : raids rentrés avec au moins un défenseur touché. « Plaquages » : attaquants retenus jusqu\'au bout du souffle.' : master ? '« Trouvés » : codes trouvés. « Essais » : total des essais sur la partie.' : chairs ? '« Chaises » : chaises gagnées. « Réflexe » : votre plus rapide, de l\'arrêt du disque à la chaise.' : curl ? '« Maison » : pierres dans la maison en fin de manche. « Meilleure » : pierre la plus proche du centre.' : mole ? '« Tapées » : taupes adverses tapées. « Échappées » : vos taupes que personne n\'a eues.' : naval ? '« À flot » : cases de bateau encore intactes à la fin.' : pong ? '« Arrêts » : ballons repoussés par le gardien.' : derby ? '« Temps » : durée pour franchir la ligne, pour ceux qui l\'ont franchie.' : '« Briques » : nombre de briques envoyées aux adversaires.';
+  $('rankNote').textContent = zomb ? 'Deux camps : les zombies 🧟 contre les campeurs. Les robots (🤖) ne comptent pas au classement général.' : dahi ? '« Étage » : 1 en bas. « Équilibre » : part du temps où votre étage était bien droit. « Chutes » : fois où votre étage a fait tomber la pyramide.' : carr ? '« Points » : blanc 1, noir 2, reine couverte 5, moins 1 par faute (palet tombé). Les colonnes comptent les pions rentrés.' : mino ? '« Temps » : moment de la sortie, ou temps tenu avant d\'être attrapé. Le Minotaure gagne s\'il attrape tout le monde ; sinon, ceux qui sont sortis gagnent.' : leo ? '« Peint juste » : part des tableaux peinte de la bonne couleur par cet apprenti (total des tableaux). « Débordé » : part peinte de la mauvaise couleur. La commande est validée si la moyenne des tableaux atteint ' + LA_OK + ' %.' : racer ? '« Temps » : temps de course (– si pas arrivé). « Meilleur tour » : le tour le plus rapide. « Frappes » : coups réussis. « Encaissées » : coups reçus.' : blob ? '« Surface » : part de la boîte couverte à la fin. « Flocons » : gros flocons tenus. « Volé » : morceaux pris aux autres blobs. « Miettes » : miettes mangées.' : medu ? '« Points » : 1 par seconde au sommet, 5 pendant le passage de l\'Argus. « Au sommet » : temps passé tout en haut. « Lâchés » : naufragés lâchés. « À l\'eau » : naufragés tombés à la mer.' : galop ? '« Écart » : retard sur le vainqueur à l\'arrivée, en secondes. Les chevaux des robots sont classés avec les autres.' : agil ? '« Total » : temps du parcours plus 5 s par faute. Un chien qui n\'a pas fini est classé après les autres.' : lumber ? '« Précision » : moyenne de vos coupes. « Manches » : manches finies sans rien écraser. Un joueur qui écrase quelque chose est éliminé.' : viking ? 'Deux drakkars, deux équipages. « Synchro » : coups de rame donnés en rythme avec le tambour.' : coop ? 'Partie en équipe : tout le monde partage le score. « Moutons » : moutons rentrés au total, « Ouaf » : aboiements.' : tank ? 'Les deux membres d\'un équipage partagent la même place. « Touches » : obus du canonnier qui ont fait mouche.' : dodge ? '« Touches » : balles qui ont atteint un adversaire. « Arrêts » : balles attrapées.' : kab ? '« Raids réussis » : raids rentrés avec au moins un défenseur touché. « Plaquages » : attaquants retenus jusqu\'au bout du souffle.' : master ? '« Trouvés » : codes trouvés. « Essais » : total des essais sur la partie.' : chairs ? '« Chaises » : chaises gagnées. « Réflexe » : votre plus rapide, de l\'arrêt du disque à la chaise.' : curl ? '« Maison » : pierres dans la maison en fin de manche. « Meilleure » : pierre la plus proche du centre.' : mole ? '« Tapées » : taupes adverses tapées. « Échappées » : vos taupes que personne n\'a eues.' : naval ? '« À flot » : cases de bateau encore intactes à la fin.' : pong ? '« Arrêts » : ballons repoussés par le gardien.' : derby ? '« Temps » : durée pour franchir la ligne, pour ceux qui l\'ont franchie.' : '« Briques » : nombre de briques envoyées aux adversaires.';
   const tb = $('rankBody'); tb.textContent = '';
   (ranking || []).forEach(r => {
     const tr = document.createElement('tr'); if (r.place === 1) tr.className = 'win';
@@ -2854,6 +2948,7 @@ function showEnd(ranking, game){
     w.append(d, s); nm.append(w);
     if (racer) tr.append(td(r.place), nm, td(r.time ? r.time.toFixed(1).replace('.', ',') + ' s' : '–'), td(r.best ? r.best.toFixed(1).replace('.', ',') + ' s' : '–'), td(r.hits|0), td(r.hit|0));
     else if (blob) tr.append(td(r.place), nm, td((r.pct|0) + ' %'), td(r.farms|0), td(r.stolen|0), td(r.crumbs|0));
+    else if (zomb){ const R = ZB_ROLES[r.role] || ZB_ROLES.camp; tr.append(td(r.win ? '★' : '–'), nm, td(R.ic + ' ' + R.n), td(r.role === 'z' ? '🧟 Zombies' : '⛺ Camp'), td(r.fate === 'bite' ? 'Mordu nuit ' + r.fday : r.fate === 'vote' ? 'Enfermé jour ' + r.fday : 'Vivant')); }
     else if (dahi) tr.append(td('★'), nm, td(r.tier|0), td((r.bal|0) + ' %'), td(r.falls|0));
     else if (carr) tr.append(td(r.place), nm, td(r.pts|0), td(r.w|0), td(r.b|0), td(r.q ? '👑' : '–'));
     else if (mino) tr.append(td(r.place), nm, td(r.role === 'Minotaure' ? '🐂 Minotaure' : '🔦 Coureur'), td(r.res || ''), td(r.role === 'Minotaure' || !r.t ? '–' : (+r.t).toFixed(1).replace('.', ',') + ' s'));
@@ -2880,14 +2975,22 @@ function showEnd(ranking, game){
   const win = ranking && ranking[0];
   sfx(win && win.id === me.id ? 'win' : 'lose');
   const mine = (ranking || []).find(r => r.id === me.id);
-  const iWon = mino ? !!(mine && mine.win) : leo ? !!(win && win.valid) : viking ? !!(mine ? mine.win : win && win.win) : !!(win && win.id === me.id);
+  const iWon = (mino || zomb) ? !!(mine && mine.win) : leo ? !!(win && win.valid) : viking ? !!(mine ? mine.win : win && win.win) : !!(win && win.id === me.id);
   $('endWord').textContent = leo ? (iWon ? 'Commande validée !' : 'Commande refusée !') : viking ? (iWon ? 'Victoire !' : 'Perdu !') : coop ? (((win && win.rounds) | 0) >= SH_ROUNDS ? 'Troupeau sauvé !' : 'La nuit est tombée') : iWon ? 'Victoire !' : 'Perdu !';
   $('endBurst').classList.toggle('lost', !iWon && !coop);
   if (leo) $('endBurst').classList.toggle('lost', !iWon);
   $('winPanel').style.background = mino ? (iWon ? '#3DDC97' : '#FF8A8A') : leo ? (iWon ? '#3DDC97' : '#FF8A8A') : viking ? (iWon ? '#3DDC97' : '#8A84B0') : coop ? '#3DDC97' : win ? win.color : '#FFD93B';
   $('winName').textContent = mino ? ((win && win.role === 'Minotaure') ? (iWon ? 'Personne ne vous a échappé !' : 'Personne n\'est sorti : le Minotaure gagne') : (iWon ? 'Vous êtes sorti du labyrinthe !' : (mine && mine.role === 'Minotaure') ? 'Ils vous ont échappé' : 'Vous êtes resté dans le labyrinthe')) : leo ? 'Moyenne des tableaux : ' + ((win && win.avg) | 0) + ' %' : viking ? (iWon ? 'L\'Angleterre est à vous !' : 'L\'autre drakkar arrive avant vous') : coop ? 'Score d\'équipe : ' + ((win && win.score) | 0) : win ? (iWon ? 'Vous gagnez !' : (galop && win.bot && win.horse ? win.horse : win.name) + ' gagne !') : '';
   $('myPlace').textContent = leo ? 'L\'Atelier de Léonard · ' + ((win && win.good) | 0) + '/' + ((win && win.scores && win.scores.length) || LA_N) + ' tableaux réussis' : viking ? 'Drakkars' + (iWon && win.t ? ' · ' + fmtSec(win.t) : '') : coop ? 'Les bergers · ' + ((win && win.rounds) | 0) + '/' + SH_ROUNDS + ' manches réussies' : (GAME_NAMES[game] || 'Gravats') + (mine ? ' · vous finissez ' + (mine.place === 1 ? '1er' : mine.place + 'e') + ' sur ' + ranking.length : '');
-  (mino || carr || dahi ? (() => {}) : leo ? laToast : racer ? rcToast : blob ? blToast : medu ? (t => { const el = $('mdMsg'); if (el) el.textContent = t || ''; }) : galop ? (t => { const el = $('gpMsg'); if (el) el.textContent = t || ''; }) : agil ? agMsg : lumber ? ljMsg : viking ? drakkarMsg : coop ? sheepMsg : tank ? tankMsg : dodge ? dodgeMsg : kab ? kabaddiMsg : master ? masterMsg : chairs ? chairsMsg : curl ? curlMsg : pong ? pongMsg : derby ? derbyMsg : naval ? navalMsg : mole ? moleMsg : setMsg)('', '');
+  (mino || carr || dahi || zomb ? (() => {}) : leo ? laToast : racer ? rcToast : blob ? blToast : medu ? (t => { const el = $('mdMsg'); if (el) el.textContent = t || ''; }) : galop ? (t => { const el = $('gpMsg'); if (el) el.textContent = t || ''; }) : agil ? agMsg : lumber ? ljMsg : viking ? drakkarMsg : coop ? sheepMsg : tank ? tankMsg : dodge ? dodgeMsg : kab ? kabaddiMsg : master ? masterMsg : chairs ? chairsMsg : curl ? curlMsg : pong ? pongMsg : derby ? derbyMsg : naval ? navalMsg : mole ? moleMsg : setMsg)('', '');
+  if (zomb){
+    const zw = win && win.side === 'z';
+    $('endWord').textContent = iWon ? 'Victoire !' : 'Perdu !';
+    $('endBurst').classList.toggle('lost', !iWon);
+    $('winPanel').style.background = zw ? '#8A84B0' : '#3DDC97';
+    $('winName').textContent = zw ? 'Les zombies ont gagné !' : 'Le camp a gagné !';
+    $('myPlace').textContent = 'Colonie Zombie · ' + (mine ? (ZB_ROLES[mine.role] || ZB_ROLES.camp).n : '');
+  }
   if (dahi){
     const pots = (win && win.pots) | 0, tf = (win && win.tfalls) | 0;
     $('endWord').textContent = pots ? 'Bravo !' : 'Raté !';
@@ -2897,7 +3000,7 @@ function showEnd(ranking, game){
     $('myPlace').textContent = 'Dahi Handi · ' + (tf > 1 ? tf + ' chutes' : tf + ' chute');
   }
   { // the winner's face in their colour ring (not for team results), and the mascot cheering or wincing
-    const team = coop || leo || viking || dahi || mino, wf = $('winFace'), fa = team ? null : avOf(win);
+    const team = coop || leo || viking || dahi || mino || zomb, wf = $('winFace'), fa = team ? null : avOf(win);
     wf.hidden = fa === null; if (fa !== null){ wf.style.borderColor = win.color || '#000'; wf.firstElementChild.src = avSrc(fa); }
     const good = dahi ? !!((win && win.pots) | 0) : coop ? ((win && win.rounds) | 0) >= SH_ROUNDS : iWon;
     const eh = $('endHost'); eh.src = good ? 'img/host/win.webp' : 'img/host/oops.webp'; eh.hidden = false;
@@ -10418,7 +10521,7 @@ async function resultCard(){
   // footer: where to play
   c.fillStyle = '#000'; c.fillRect(0, H - 120, W, 120);
   c.fillStyle = '#FFD93B'; c.textAlign = 'center'; c.font = '58px Bangers, Impact, sans-serif'; c.fillText('Viens jouer : bastonarcade.com', W/2, H - 64);
-  c.fillStyle = '#fff'; c.font = '700 26px Nunito, sans-serif'; c.fillText('23 jeux à plusieurs, gratuits, sans compte, sans pub', W/2, H - 22);
+  c.fillStyle = '#fff'; c.font = '700 26px Nunito, sans-serif'; c.fillText('24 jeux à plusieurs, gratuits, sans compte, sans pub', W/2, H - 22);
   return cv;
 }
 $('btnShare').onclick = async () => {
@@ -13847,6 +13950,443 @@ function drawCarrom(now){
   }
 }
 
+// ================= COLONIE ZOMBIE : hidden roles at summer camp. Ten tents, two of them hide zombies. =================
+// Night: everyone touches a tent (the zombies bite, the Torch lights two tents, the First-aid kit protects one, the Tracker watches one,
+// the campers just pretend, so nobody can tell who has a power). Day: anyone may announce what they saw, true or not, with buttons;
+// then the camp votes to lock one player in the tool shed. Robots fill the camp up to ten.
+const ZB_N = 10, ZB_T = { roles:8, night:20, morn:5, day:50, vote:20, res:5 }, ZB_NOISE = .35;
+const ZB_ROLES = {
+  z:{ ic:'🧟', n:'Zombie', d:'Chaque nuit, avec l\'autre zombie, mordez un campeur. Ne vous faites pas enfermer !' },
+  lamp:{ ic:'🔦', n:'Lampe torche', d:'Chaque nuit, éclairez 2 tentes : vous saurez si un zombie s\'y cache, sans savoir lequel.' },
+  heal:{ ic:'🩹', n:'Trousse de secours', d:'Chaque nuit, protégez une tente de la morsure. Jamais la même deux nuits de suite.' },
+  track:{ ic:'👣', n:'Pisteur', d:'Chaque nuit, surveillez une tente : vous verrez si quelqu\'un en est sorti.' },
+  camp:{ ic:'⛺', n:'Campeur', d:'Pas de pouvoir : écoutez les indices et démasquez les zombies au vote.' }
+};
+const ZB_NPC = ['Max', 'Zoé', 'Sam', 'Lina', 'Tim', 'Nour', 'Kai', 'Ana', 'Raj', 'Mia'];
+let HZ = null, ZB = null;
+const zbShuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random()*(i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// a message for one player only (their role, what they saw at night)
+function sendPriv(id, msg){
+  if (id === me.id) return clientRecv(msg);
+  const c = net && net.conns && net.conns.get(id); if (c && c.open) try { c.send(msg); } catch(_){}
+}
+
+// ---- host side ----
+function zbLater(fn, ms){ const h = HZ; HZ.timers.push(setTimeout(() => { if (HZ === h && H && !H.over) fn(); }, ms)); }
+function zbClear(){ if (HZ) HZ.timers.forEach(t => clearTimeout(t)); }
+const zbIsBot = id => { const p = HZ.pl.find(q => q.id === id); return !p || p.bot || !!(H.stats[id] && H.stats[id].left); };
+const zbWho = r => [...HZ.alive].find(id => HZ.role[id] === r);
+function zombieHostStart(){
+  unannounce();
+  const usedC = new Set(players.map(p => p.color)), usedA = new Set(players.map(p => avOf(p)));
+  const pl = players.map(p => ({ id:p.id, name:p.name, color:p.color, av:avOf(p), bot:!!p.bot }));
+  const names = zbShuffle(ZB_NPC.filter(n => !pl.some(p => p.name === n))), cols = PALETTE.filter(c => !usedC.has(c));
+  const avs = zbShuffle([...Array(AV_N).keys()].filter(i => !usedA.has(i) && i !== 5));
+  for (let k = 0; pl.length < ZB_N; k++) pl.push({ id:'n' + k, name:names[k % names.length], color:cols[k % cols.length] || PALETTE[k % PALETTE.length], av:avs[k % avs.length], bot:true, npc:true });
+  const ids = zbShuffle(pl.map(p => p.id)), role = {};
+  ids.forEach((id, i) => role[id] = i < 2 ? 'z' : i === 2 ? 'lamp' : i === 3 ? 'heal' : i === 4 ? 'track' : 'camp');
+  HZ = { pl, role, alive:new Set(ids), ph:'roles', day:0, act:{}, acted:new Set(), lastHeal:null, votes:{}, claims:[], acc:{}, ready:new Set(), timers:[], dead:[], mem:{}, tok:0, next:null, said:{} };
+  for (const p of players) Object.assign(H.stats[p.id], { role:role[p.id] });
+  broadcast({ t:'start', players, game:'zombie', pl:pl.map(p => ({ id:p.id, name:p.name, color:p.color, av:p.av, npc:!!p.npc })), T:ZB_T.roles });
+  for (const p of players) if (!p.bot) sendPriv(p.id, { t:'zb_role', role:role[p.id], mates:role[p.id] === 'z' ? ids.filter(x => role[x] === 'z' && x !== p.id) : [] });
+  zbLater(zbNight, ZB_T.roles*1000);
+}
+function zbPhase(ph, T, extra, next){
+  HZ.ph = ph; HZ.next = next; const tok = ++HZ.tok;
+  broadcast(Object.assign({ t:'zb_ph', ph, day:HZ.day, T, alive:[...HZ.alive] }, extra || {}));
+  zbLater(() => { if (HZ.tok === tok) zbEnd(); }, T*1000);
+}
+function zbEnd(){ const n = HZ.next; HZ.next = null; HZ.tok++; if (n) n(); }
+function zbSoon(){ const tok = HZ.tok; zbLater(() => { if (HZ.tok === tok) zbEnd(); }, 1200); }
+const zbHumansAlive = () => [...HZ.alive].filter(id => !zbIsBot(id));
+function zbCheck(){
+  if (HZ.ph === 'night' && [...HZ.alive].every(id => HZ.acted.has(id))) zbSoon();
+  else if (HZ.ph === 'day' && zbHumansAlive().length && zbHumansAlive().every(id => HZ.ready.has(id))) zbSoon();
+  else if (HZ.ph === 'vote' && [...HZ.alive].every(id => HZ.votes[id])) zbSoon();
+}
+// night
+function zbNight(){
+  HZ.day++; HZ.act = {}; HZ.acted = new Set();
+  zbPhase('night', ZB_T.night, null, zbDawn);
+  for (const id of HZ.alive) if (zbIsBot(id)) zbLater(() => { if (HZ.ph === 'night' && HZ.alive.has(id)){ zbBotNight(id); zbCheck(); } }, 2000 + Math.random()*7000);
+}
+function zbAct(id, m){
+  if (!HZ || HZ.ph !== 'night' || !HZ.alive.has(id)) return;
+  const r = HZ.role[id], a = String(m.a || ''), b = String(m.b || '');
+  if (!HZ.alive.has(a)) return;
+  if (r === 'z'){
+    if (HZ.role[a] === 'z') return;
+    HZ.act.bite = { by:id, t:a };
+    for (const x of HZ.alive) if (x !== id && HZ.role[x] === 'z' && !zbIsBot(x)) sendPriv(x, { t:'zb_zpick', by:id, a });
+  } else if (r === 'lamp'){ if (a === id || b === id || a === b || !HZ.alive.has(b)) return; HZ.act.lamp = { a, b }; }
+  else if (r === 'heal'){ if (a === HZ.lastHeal) return; HZ.act.heal = a; }
+  else if (r === 'track'){ if (a === id) return; HZ.act.track = a; }
+  HZ.acted.add(id); zbCheck();
+}
+function zbTell(id, res){
+  (HZ.mem[id] = HZ.mem[id] || []).push(res);
+  if (!zbIsBot(id)) sendPriv(id, Object.assign({ t:'zb_res' }, res));
+}
+function zbDawn(){
+  const A = HZ.act, role = HZ.role;
+  // who went out tonight: the zombies, and the Torch, the First-aid kit and the Tracker if they did their job
+  const out = x => role[x] === 'z' || (role[x] === 'lamp' && !!A.lamp) || (role[x] === 'heal' && !!A.heal);
+  const L = zbWho('lamp'), T = zbWho('track');
+  if (L && A.lamp) zbTell(L, { k:'lamp', a:A.lamp.a, b:A.lamp.b, r:role[A.lamp.a] === 'z' || role[A.lamp.b] === 'z', day:HZ.day });
+  if (T && A.track) zbTell(T, { k:'track', a:A.track, r:out(A.track), day:HZ.day });
+  HZ.lastHeal = A.heal || null;
+  const bite = A.bite && HZ.alive.has(A.bite.t) ? A.bite.t : null, saved = !!bite && A.heal === bite, victim = bite && !saved ? bite : null;
+  if (victim){ HZ.alive.delete(victim); HZ.dead.push({ id:victim, how:'bite', day:HZ.day }); }
+  zbPhase('morn', ZB_T.morn, { victim, vrole:victim ? role[victim] : null, saved, bit:!!bite }, () => zbWin() || zbDay());
+}
+function zbWin(){
+  const z = [...HZ.alive].filter(x => HZ.role[x] === 'z').length, o = HZ.alive.size - z;
+  if (!z){ zbFinish('camp'); return true; }
+  if (z >= o){ zbFinish('z'); return true; }
+  return false;
+}
+// day: announcements, then the vote
+function zbDay(){
+  HZ.claims = []; HZ.acc = {}; HZ.ready = new Set(); HZ.said = {};
+  zbPhase('day', ZB_T.day, null, zbVote);
+  zbBotsDay();
+  if (!zbHumansAlive().length){ const tok = HZ.tok; zbLater(() => { if (HZ.tok === tok) zbEnd(); }, 14000); }   // only robots left: no need to wait for anyone
+}
+function zbClaim(id, m){
+  if (!HZ || HZ.ph !== 'day' || !HZ.alive.has(id)) return;
+  const k = m.k, a = String(m.a || ''), b = String(m.b || '');
+  if (!['acc', 'notme', 'lamp', 'track'].includes(k)) return;
+  if (k !== 'notme' && (!HZ.alive.has(a) || a === id)) return;
+  if (k === 'lamp' && (!HZ.alive.has(b) || b === a || b === id)) return;
+  HZ.said[id] = (HZ.said[id] || 0) + 1; if (HZ.said[id] > 8) return;      // no flooding
+  const c = { by:id, k, a:k === 'notme' ? '' : a, b:k === 'lamp' ? b : '', r:!!m.r, day:HZ.day };
+  HZ.claims.push(c); (HZ.all = HZ.all || []).push(c);
+  if (k === 'acc') HZ.acc[a] = (HZ.acc[a] || 0) + 1;
+  broadcast({ t:'zb_claim', c });
+}
+function zbReady(id){
+  if (!HZ || HZ.ph !== 'day' || !HZ.alive.has(id) || HZ.ready.has(id)) return;
+  HZ.ready.add(id); broadcast({ t:'zb_ready', ids:[...HZ.ready] }); zbCheck();
+}
+function zbVote(){
+  HZ.votes = {};
+  zbPhase('vote', ZB_T.vote, null, zbTally);
+  for (const id of HZ.alive) if (zbIsBot(id)) zbLater(() => { if (HZ.ph === 'vote' && HZ.alive.has(id)) zbBotVote(id); }, 2500 + Math.random()*10000);
+}
+function zbVoteIn(id, a){
+  a = String(a || '');
+  if (!HZ || HZ.ph !== 'vote' || !HZ.alive.has(id) || !HZ.alive.has(a) || a === id) return;
+  HZ.votes[id] = a; broadcast({ t:'zb_votes', v:HZ.votes }); zbCheck();
+}
+function zbTally(){
+  const n = {}; for (const t of Object.values(HZ.votes)) n[t] = (n[t] || 0) + 1;
+  const max = Math.max(0, ...Object.values(n)), top = Object.keys(n).filter(x => n[x] === max);
+  const out = max > 0 && top.length === 1 ? top[0] : null;
+  if (out){ HZ.alive.delete(out); HZ.dead.push({ id:out, how:'vote', day:HZ.day }); }
+  zbPhase('res', ZB_T.res, { out, orole:out ? HZ.role[out] : null, tie:top.length > 1, v:HZ.votes }, () => zbWin() || zbNight());
+}
+function zbFinish(side){
+  if (!H || H.over) return;
+  H.over = true; zbClear();
+  const ranking = HZ.pl.map(p => {
+    const r = HZ.role[p.id], win = (side === 'z') === (r === 'z'), d = HZ.dead.find(x => x.id === p.id);
+    return { id:p.id, name:p.name, color:p.color, av:p.av, npc:!!p.npc, place:win ? 1 : 2, win, role:r, side, fate:d ? d.how : 'alive', fday:d ? d.day : 0, pts:win ? 1 : 0, left:!!(H.stats[p.id] && H.stats[p.id].left) };
+  }).sort((a, b) => a.place - b.place || (b.role === 'z') - (a.role === 'z'));
+  broadcast({ t:'zb_ph', ph:'end', side, roles:HZ.role, alive:[...HZ.alive], day:HZ.day, T:0 });
+  setTimeout(() => broadcast({ t:'end', ranking, game:'zombie' }), 3200);
+}
+function zombieDrop(id){
+  if (!H || H.over || !H.stats[id]) return;
+  H.stats[id].left = true;                                // a robot plays on for them
+  if (!players.some(p => !p.bot && !H.stats[p.id].left)) return zbFinish('z');
+  if (HZ && HZ.alive.has(id)){ if (HZ.ph === 'night' && !HZ.acted.has(id)) zbBotNight(id); zbCheck(); }
+}
+
+// ---- the robots: they keep a suspicion score for everyone, from what was announced and what they saw themselves ----
+function zbSus(id){
+  const S = {}, add = (x, v) => { if (x in S) S[x] += v; };
+  for (const x of HZ.alive) if (x !== id) S[x] = 0;
+  const all = HZ.all || [], deadRole = new Map(HZ.dead.map(d => [d.id, HZ.role[d.id]]));
+  const trusted = by => deadRole.has(by) && deadRole.get(by) !== 'z';             // a dead camper's words are proven
+  const lampers = new Set(all.filter(c => c.k === 'lamp').map(c => c.by)), trackers = new Set(all.filter(c => c.k === 'track').map(c => c.by));
+  for (const c of all){
+    if (c.by === id) continue;
+    const doubt = (c.k === 'lamp' && lampers.size > 1) || (c.k === 'track' && trackers.size > 1), w = trusted(c.by) ? 1 : doubt ? .3 : .6;
+    if (c.k === 'lamp'){ add(c.a, c.r ? .45*w : -.5*w); add(c.b, c.r ? .45*w : -.5*w); }
+    else if (c.k === 'track') add(c.a, c.r ? .2*w : -.15*w);
+    else if (c.k === 'acc' && c.day === HZ.day) add(c.a, .1);
+  }
+  for (const set of [lampers, trackers]) if (set.size > 1) for (const b of set) if (!trusted(b)) add(b, .35);   // two of them: someone lies
+  for (const r of HZ.mem[id] || []){
+    if (r.k === 'lamp'){
+      if (!r.r){ add(r.a, -3); add(r.b, -3); }
+      else { const o = [r.a, r.b].filter(x => x in S && S[x] > -2); o.forEach(x => add(x, 1.2/o.length)); }
+    } else if (r.k === 'track') add(r.a, r.r ? .35 : -.4);
+  }
+  return S;
+}
+function zbPick(S, noise){
+  let best = null, bv = -1e9;
+  for (const [x, v] of Object.entries(S)){ const s = v + Math.random()*noise; if (s > bv){ bv = s; best = x; } }
+  return best;
+}
+function zbBotNight(id){
+  const r = HZ.role[id], others = [...HZ.alive].filter(x => x !== id);
+  if (r === 'z'){
+    if (HZ.act.bite && Math.random() < .85) return zbAct(id, { a:HZ.act.bite.t });          // follow the other zombie
+    const all = HZ.all || [], S = {};
+    for (const x of others) if (HZ.role[x] !== 'z') S[x] = (all.some(c => c.by === x && (c.k === 'lamp' || c.k === 'track')) ? 1.2 : 0) + (all.some(c => c.by === x && c.k === 'acc' && HZ.role[c.a] === 'z') ? .8 : 0);
+    return zbAct(id, { a:zbPick(S, .9) });
+  }
+  const S = zbSus(id);
+  if (r === 'lamp'){
+    const c = Object.entries(S).filter(([, v]) => v > -2).map(([x, v]) => [x, v + Math.random()*.6]).sort((p, q) => q[1] - p[1]).map(e => e[0]);
+    if (c.length >= 2) return zbAct(id, { a:c[0], b:c[1] });
+    if (others.length >= 2) return zbAct(id, { a:others[0], b:others[1] });
+  } else if (r === 'heal'){
+    const ok = [...HZ.alive].filter(x => x !== HZ.lastHeal), lc = (HZ.all || []).filter(c => c.k === 'lamp' && HZ.alive.has(c.by) && c.by !== id).map(c => c.by);
+    const t = Math.random() < .4 && ok.includes(id) ? id : lc.find(x => ok.includes(x)) || ok[Math.floor(Math.random()*ok.length)];
+    return zbAct(id, { a:t });
+  } else if (r === 'track') return zbAct(id, { a:zbPick(S, .5) });
+  zbAct(id, { a:others[Math.floor(Math.random()*others.length)] });
+}
+function zbBotsDay(){
+  for (const id of HZ.alive){
+    if (!zbIsBot(id)) continue;
+    const r = HZ.role[id];
+    // the Torch and the Tracker usually tell what they saw last night
+    for (const x of (HZ.mem[id] || []).filter(x => x.day === HZ.day)) if (Math.random() < .85) zbLater(() => zbClaim(id, x), 3000 + Math.random()*14000);
+    // a zombie sometimes makes up a Torch report: blaming two campers, or clearing the other zombie
+    if (r === 'z' && Math.random() < .35){
+      const inn = zbShuffle([...HZ.alive].filter(x => HZ.role[x] !== 'z')), mate = [...HZ.alive].find(x => HZ.role[x] === 'z' && x !== id);
+      const c = mate && Math.random() < .4 ? { k:'lamp', a:mate, b:inn[0], r:false } : { k:'lamp', a:inn[0], b:inn[1], r:true };
+      if (c.a && c.b) zbLater(() => zbClaim(id, c), 5000 + Math.random()*15000);
+    }
+    // later: deny when accused, point at whoever looks worst
+    zbLater(() => {
+      if (HZ.ph !== 'day' || !HZ.alive.has(id)) return;
+      if ((HZ.acc[id] || 0) >= 2) zbClaim(id, { k:'notme' });
+      const S = zbSus(id); if (r === 'z') for (const x in S) if (HZ.role[x] === 'z') delete S[x];
+      const t = zbPick(S, .3); if (t && (S[t] > .35 || r === 'z') && Math.random() < .7) zbClaim(id, { k:'acc', a:t });
+    }, 16000 + Math.random()*22000);
+  }
+}
+function zbBotVote(id){
+  const S = zbSus(id);
+  if (HZ.role[id] === 'z') for (const x in S) if (HZ.role[x] === 'z') delete S[x];
+  const n = {}; for (const t of Object.values(HZ.votes)) n[t] = (n[t] || 0) + 1;
+  for (const x in S) S[x] += .18*(n[x] || 0);              // a little herd effect
+  const t = zbPick(S, ZB_NOISE); if (t) zbVoteIn(id, t);
+}
+
+// ---- my view ----
+const zbP = id => ZB && ZB.pl.find(p => p.id === id);
+const zbNameEl = id => { const s = document.createElement('b'); s.className = 'zbn'; s.setAttribute('translate', 'no'); const p = zbP(id); s.textContent = p ? p.name : '?'; if (p) s.style.color = p.color; return s; };
+function startZombie(m){
+  players = m.players; cur = 'zombie'; G = null; PG = null; D = null; phase = 'play';
+  $('scrEnd').hidden = true; show('scrZombie');
+  const pl = (Array.isArray(m.pl) ? m.pl : []).slice(0, ZB_N).map(p => ({ id:String(p.id).slice(0, 12), name:cleanName(p.name), color:PALETTE.includes(p.color) ? p.color : '#888', av:avIdx(p.av), npc:!!p.npc }));
+  ZB = { pl, role:null, mates:[], ph:'roles', day:0, end:performance.now() + (m.T || ZB_T.roles)*1000, alive:new Set(pl.map(p => p.id)), dead:new Map(), claims:[], votes:{}, ready:new Set(),
+    mode:null, sel:[], act:null, zpick:null, notes:[], lastHeal:null, compose:null, shownSec:-1, over:false };
+  gameHelp($('zbHelp'), 'zombie');
+  zbRender();
+}
+function zombieRecv(m){
+  if (!ZB) return;
+  if (m.t === 'zb_role'){
+    ZB.role = ZB_ROLES[m.role] ? m.role : 'camp'; ZB.mates = Array.isArray(m.mates) ? m.mates.map(String) : [];
+    zbCard(true); zbRender();
+  } else if (m.t === 'zb_ph'){
+    ZB.ph = m.ph; ZB.day = m.day | 0; ZB.end = performance.now() + (+m.T || 0)*1000;
+    if (Array.isArray(m.alive)) ZB.alive = new Set(m.alive.map(String));
+    ZB.sel = []; ZB.compose = null; $('zbChoose').hidden = true;
+    if (m.ph === 'night'){
+      ZB.act = null; ZB.zpick = null; ZB.claims = []; ZB.votes = {}; ZB.ready = new Set(); zbCard(false);
+      sfx('sweep'); boom('LA NUIT TOMBE', { size:36, x:.5, y:.3, pal:BOOM_COLORS[1], ms:1100, wrap:$('zbStage') });
+    } else if (m.ph === 'morn'){
+      ZB.lastHeal = ZB.role === 'heal' && ZB.act ? ZB.act[0] : null;
+      if (m.victim){ ZB.dead.set(String(m.victim), { role:m.vrole, how:'bite', day:ZB.day }); sfx('thud');
+        boom(m.victim === me.id ? 'MORDU !' : 'CROC !', { size:44, x:.5, y:.35, pal:BOOM_COLORS[2], ms:1400, wrap:$('zbStage') }); }
+      else if (m.saved){ sfx('finish'); boom('SAUVÉ !', { size:42, x:.5, y:.35, pal:BOOM_COLORS[0], ms:1300, wrap:$('zbStage') }); }
+      else { sfx('ok'); boom('NUIT CALME', { size:36, x:.5, y:.35, pal:BOOM_COLORS[3], ms:1200, wrap:$('zbStage') }); }
+      ZB.news = m.victim ? { k:'bite', id:String(m.victim), role:m.vrole } : { k:m.saved ? 'saved' : 'calm' };
+    } else if (m.ph === 'day'){
+      ZB.claims = []; ZB.ready = new Set(); sfx('go');
+    } else if (m.ph === 'vote'){
+      ZB.votes = {}; ZB.myVote = null; sfx('myturn');
+    } else if (m.ph === 'res'){
+      ZB.votes = m.v && typeof m.v === 'object' ? m.v : ZB.votes;
+      if (m.out){ ZB.dead.set(String(m.out), { role:m.orole, how:'vote', day:ZB.day }); sfx('thud');
+        boom('ENFERMÉ !', { size:42, x:.5, y:.35, pal:BOOM_COLORS[2], ms:1400, wrap:$('zbStage') }); }
+      else { sfx('fail'); boom('ÉGALITÉ', { size:38, x:.5, y:.35, pal:BOOM_COLORS[3], ms:1200, wrap:$('zbStage') }); }
+      ZB.news = m.out ? { k:'out', id:String(m.out), role:m.orole } : { k:'tie' };
+    } else if (m.ph === 'end'){
+      ZB.over = true; ZB.side = m.side;
+      if (m.roles && typeof m.roles === 'object') ZB.reveal = m.roles;
+      const iz = ZB.role === 'z', won = (m.side === 'z') === iz;
+      sfx(won ? 'win' : 'lose'); boom(m.side === 'z' ? 'LES ZOMBIES GAGNENT' : 'LE CAMP EST SAUVÉ', { size:34, x:.5, y:.35, pal:BOOM_COLORS[m.side === 'z' ? 2 : 0], ms:2600, wrap:$('zbStage') });
+    }
+  } else if (m.t === 'zb_zpick'){ ZB.zpick = { by:String(m.by), a:String(m.a) }; }
+  else if (m.t === 'zb_res'){
+    ZB.notes.push({ k:m.k, a:String(m.a || ''), b:String(m.b || ''), r:!!m.r, day:m.day | 0 });
+    sfx('ok'); zbToast(m.k === 'lamp' ? (m.r ? 'Votre lampe a vu un zombie !' : 'Votre lampe n\'a vu personne') : (m.r ? 'Quelqu\'un est sorti de cette tente !' : 'Personne n\'est sorti de cette tente'));
+  } else if (m.t === 'zb_claim'){
+    const c = m.c || {}; if (typeof c.by !== 'string') return;
+    ZB.claims.push({ by:c.by, k:c.k, a:String(c.a || ''), b:String(c.b || ''), r:!!c.r });
+    sfx('pop');
+  } else if (m.t === 'zb_ready'){ ZB.ready = new Set((m.ids || []).map(String)); }
+  else if (m.t === 'zb_votes'){ ZB.votes = m.v && typeof m.v === 'object' ? m.v : {}; sfx('place'); }
+  zbRender();
+}
+let zbToastT = null;
+function zbToast(t){ const el = $('zbToast'); el.textContent = t; el.classList.add('on'); clearTimeout(zbToastT); zbToastT = setTimeout(() => el.classList.remove('on'), 2600); }
+// the role card: big at the start, and again whenever I touch my role chip
+function zbCard(open){
+  const c = $('zbCard'); if (!ZB || !ZB.role){ c.hidden = true; return; }
+  const R = ZB_ROLES[ZB.role];
+  $('zbCardIc').textContent = R.ic; $('zbCardName').textContent = R.n; $('zbCardTxt').textContent = R.d;
+  const mt = $('zbCardMates'); mt.textContent = '';
+  if (ZB.role === 'z' && ZB.mates.length){ const s = document.createElement('span'); s.textContent = 'L\'autre zombie : '; mt.append(s, ...ZB.mates.map(zbNameEl)); }
+  c.hidden = !open;
+}
+$('zbCard').onclick = () => zbCard(false);
+$('zbMe').onclick = () => zbCard($('zbCard').hidden);
+
+// what the card of a player shows: face in its colour ring, name, what they announced, the votes on them
+function zbClaimText(c){
+  const w = document.createElement('span'); w.className = 'zbq';
+  const t = s => { const e = document.createElement('span'); e.textContent = s; return e; };
+  if (c.k === 'acc') w.append(t('👉 '), zbNameEl(c.a));
+  else if (c.k === 'notme') w.append(t('🙅 Pas moi !'));
+  else if (c.k === 'lamp') w.append(t('🔦 '), zbNameEl(c.a), t(' + '), zbNameEl(c.b), t(c.r ? ' 🧟' : ' ✅'));
+  else if (c.k === 'track') w.append(t('👣 '), zbNameEl(c.a), t(c.r ? ' 🚶' : ' 💤'));
+  return w;
+}
+function zbSelectable(id){
+  if (!ZB || ZB.over || !ZB.alive.has(me.id) || !ZB.alive.has(id)) return false;
+  const md = ZB.compose ? ZB.compose.k : ZB.ph;
+  if (md === 'night'){
+    if (!ZB.role) return false;
+    if (ZB.role === 'z') return !ZB.mates.includes(id) && id !== me.id;
+    if (ZB.role === 'heal') return id !== ZB.lastHeal;
+    if (ZB.role === 'camp') return true;
+    return id !== me.id;
+  }
+  if (md === 'vote' || md === 'acc' || md === 'lamp' || md === 'track') return id !== me.id;
+  return false;
+}
+function zbTap(id){
+  if (!zbSelectable(id)) return;
+  sfx('pop');
+  if (ZB.compose){
+    const k = ZB.compose.k;
+    if (k === 'acc'){ toHost({ t:'zb_claim', k:'acc', a:id }); ZB.compose = null; }
+    else { const s = ZB.compose.sel; const i = s.indexOf(id); if (i >= 0) s.splice(i, 1); else { s.push(id); if (s.length > (k === 'lamp' ? 2 : 1)) s.shift(); }
+      $('zbChoose').hidden = s.length < (k === 'lamp' ? 2 : 1); zbChooseLabels(); }
+    return zbRender();
+  }
+  if (ZB.ph === 'night'){
+    if (ZB.role === 'lamp'){ const s = ZB.sel; const i = s.indexOf(id); if (i >= 0) s.splice(i, 1); else { s.push(id); if (s.length > 2) s.shift(); }
+      if (s.length === 2){ ZB.act = s.slice(); toHost({ t:'zb_act', a:s[0], b:s[1] }); } else ZB.act = null; }
+    else { ZB.act = [id]; toHost({ t:'zb_act', a:id }); }
+  } else if (ZB.ph === 'vote'){ toHost({ t:'zb_vote', a:id }); ZB.myVote = id; }
+  zbRender();
+}
+function zbRender(){
+  if (!ZB) return;
+  const st = $('zbStage'), night = ZB.ph === 'night' || ZB.ph === 'roles';
+  st.classList.toggle('night', night); st.classList.toggle('day', !night);
+  const alive = ZB.alive.has(me.id), R = ZB.role ? ZB_ROLES[ZB.role] : null;
+  $('zbMe').textContent = R ? R.ic + ' ' + R.n : '…';
+  $('zbDay').textContent = (night ? '🌙 ' : '☀️ ') + Math.max(1, ZB.day);
+  // the line under the bar: what to do now
+  const head = $('zbHead'), msg = $('zbMsg'); msg.textContent = '';
+  let h = '';
+  if (ZB.over) h = ZB.side === 'z' ? 'Les zombies ont gagné' : 'Le camp a gagné';
+  else if (ZB.ph === 'roles') h = 'Découvrez votre rôle';
+  else if (!alive) h = 'Vous êtes un fantôme 👻';
+  else if (ZB.ph === 'night') h = ({ z:'Mordez un campeur 🧟', lamp:'Éclairez 2 tentes 🔦', heal:'Protégez une tente 🩹', track:'Surveillez une tente 👣', camp:'Touchez une tente, puis dormez 💤' })[ZB.role] || 'La nuit tombe…';
+  else if (ZB.ph === 'morn') h = 'Le jour se lève';
+  else if (ZB.ph === 'day') h = ZB.compose ? ({ acc:'Touchez votre suspect', lamp:'Touchez les 2 tentes éclairées', track:'Touchez la tente surveillée' })[ZB.compose.k] : 'Le camp discute';
+  else if (ZB.ph === 'vote') h = 'Votez : touchez un suspect';
+  else if (ZB.ph === 'res') h = 'Résultat du vote';
+  head.textContent = h;
+  const news = ZB.news && (ZB.ph === 'morn' || ZB.ph === 'res' || ZB.ph === 'day') ? ZB.news : null;
+  if (news){
+    const t = s => { const e = document.createElement('span'); e.textContent = s; return e; };
+    if (news.k === 'bite') msg.append(t('🧟 Cette nuit, '), zbNameEl(news.id), t(' a été mordu. C\'était : ' + (ZB_ROLES[news.role] ? ZB_ROLES[news.role].ic + ' ' + ZB_ROLES[news.role].n : '?')));
+    else if (news.k === 'saved') msg.append(t('🩹 Les zombies ont attaqué, mais la trousse a sauvé quelqu\'un !'));
+    else if (news.k === 'calm') msg.append(t('🌙 Nuit calme : personne n\'a été mordu.'));
+    else if (news.k === 'out') msg.append(t('🔒 '), zbNameEl(news.id), t(' est enfermé. C\'était : ' + (ZB_ROLES[news.role] ? ZB_ROLES[news.role].ic + ' ' + ZB_ROLES[news.role].n : '?')));
+    else if (news.k === 'tie') msg.append(t('⚖️ Égalité : personne n\'est enfermé.'));
+  }
+  // the ten tents
+  const grid = $('zbGrid'); grid.textContent = '';
+  const myClaims = {}; for (const c of ZB.claims) myClaims[c.by] = c;
+  const votesOn = {}; for (const [v, t] of Object.entries(ZB.votes || {})) (votesOn[t] = votesOn[t] || []).push(v);
+  const sel = ZB.compose ? ZB.compose.sel : ZB.ph === 'night' ? (ZB.role === 'lamp' ? ZB.sel : ZB.act || []) : ZB.ph === 'vote' && ZB.myVote ? [ZB.myVote] : [];
+  for (const p of ZB.pl){
+    const b = document.createElement('button'); b.className = 'zbc'; b.dataset.id = p.id;
+    const dead = !ZB.alive.has(p.id), d = ZB.dead.get(p.id), revealed = d ? d.role : ZB.reveal ? ZB.reveal[p.id] : null;
+    if (dead) b.classList.add('dead');
+    if (p.id === me.id) b.classList.add('me');
+    if (sel.includes(p.id)) b.classList.add('sel');
+    if (ZB.role === 'z' && ZB.mates.includes(p.id)) b.classList.add('mate');
+    if (zbSelectable(p.id)) b.classList.add('can'); else b.disabled = true;
+    const f = document.createElement('span'); f.className = 'zbf'; f.style.borderColor = p.color; f.style.backgroundColor = p.color;
+    if (p.av !== null) f.style.backgroundImage = 'url(' + avSrc(p.av) + ')';
+    const n = document.createElement('span'); n.className = 'zbnm'; n.textContent = p.name; n.setAttribute('translate', 'no'); n.style.background = p.color; n.style.color = inkOn(p.color);
+    b.append(f, n);
+    const tag = document.createElement('span'); tag.className = 'zbtag';
+    tag.textContent = revealed && ZB_ROLES[revealed] ? ZB_ROLES[revealed].ic : (ZB.role === 'z' && ZB.mates.includes(p.id)) ? '🧟' : p.npc ? '🤖' : '';
+    if (tag.textContent) b.append(tag);
+    if (dead){ const x = document.createElement('span'); x.className = 'zbx'; x.textContent = d && d.how === 'vote' ? '🔒' : '✝'; b.append(x); }
+    if (ZB.zpick && ZB.zpick.a === p.id && ZB.ph === 'night'){ const z = document.createElement('span'); z.className = 'zbzp'; z.textContent = '🧟'; b.append(z); }
+    if (ZB.ready.has(p.id) && ZB.ph === 'day'){ const r = document.createElement('span'); r.className = 'zbok'; r.textContent = '✋'; b.append(r); }
+    if (myClaims[p.id] && (ZB.ph === 'day' || ZB.ph === 'vote')) b.append(zbClaimText(myClaims[p.id]));
+    if (votesOn[p.id] && (ZB.ph === 'vote' || ZB.ph === 'res')){
+      const v = document.createElement('span'); v.className = 'zbv';
+      for (const vid of votesOn[p.id]){ const q = zbP(vid); const i = document.createElement('i'); if (q){ i.style.borderColor = q.color; i.style.backgroundColor = q.color; if (q.av !== null) i.style.backgroundImage = 'url(' + avSrc(q.av) + ')'; } v.append(i); }
+      b.append(v);
+    }
+    b.onclick = () => zbTap(p.id);
+    grid.append(b);
+  }
+  // the buttons of the day, and my notes from the night
+  const bar = $('zbBar'); bar.hidden = !(ZB.ph === 'day' && alive && !ZB.over);
+  $('zbCancel').hidden = !ZB.compose;
+  for (const k of ['acc', 'notme', 'lamp', 'track', 'ready']) $('zbB_' + k).hidden = !!ZB.compose;
+  $('zbB_ready').classList.toggle('on', ZB.ready.has(me.id));
+  const nt = $('zbNotes'); nt.textContent = '';
+  for (const r of ZB.notes){
+    const li = document.createElement('li'); const t = s => { const e = document.createElement('span'); e.textContent = s; return e; };
+    li.append(t('🌙 ' + r.day + ' · '));
+    if (r.k === 'lamp') li.append(t('🔦 '), zbNameEl(r.a), t(' + '), zbNameEl(r.b), t(r.r ? ' : 🧟 un zombie !' : ' : ✅ personne'));
+    else li.append(t('👣 '), zbNameEl(r.a), t(r.r ? ' : 🚶 sorti' : ' : 💤 resté'));
+    nt.append(li);
+  }
+  nt.hidden = !ZB.notes.length;
+  zbTime();
+}
+function zbTime(){
+  if (!ZB) return;
+  const s = Math.max(0, Math.ceil((ZB.end - performance.now())/1000));
+  if (s === ZB.shownSec) return; ZB.shownSec = s;
+  const el = $('zbTime'); el.textContent = '⏱ ' + s; el.classList.toggle('low', s <= 5 && (ZB.ph === 'night' || ZB.ph === 'vote' || ZB.ph === 'day'));
+}
+// day buttons: announce, then say I am ready to vote
+$('zbB_notme').onclick = () => { toHost({ t:'zb_claim', k:'notme' }); };
+for (const k of ['acc', 'lamp', 'track']) $('zbB_' + k).onclick = () => { if (!ZB) return; ZB.compose = { k, sel:[] }; $('zbChoose').hidden = true; zbRender(); };
+$('zbCancel').onclick = () => { if (!ZB) return; ZB.compose = null; $('zbChoose').hidden = true; zbRender(); };
+$('zbB_ready').onclick = () => { if (!ZB) return; toHost({ t:'zb_ready' }); };
+for (const [id, r] of [['zbYes', true], ['zbNo', false]]) $(id).onclick = () => {
+  if (!ZB || !ZB.compose) return;
+  const c = ZB.compose; toHost({ t:'zb_claim', k:c.k, a:c.sel[0], b:c.sel[1] || '', r }); ZB.compose = null; $('zbChoose').hidden = true; zbRender();
+};
+// the yes/no labels follow what is being announced
+const zbChooseLabels = () => { if (!ZB || !ZB.compose) return; const l = ZB.compose.k === 'lamp'; $('zbYes').textContent = l ? '🧟 Un zombie là' : '🚶 Sorti'; $('zbNo').textContent = l ? '✅ Personne' : '💤 Resté'; };
+function zombieFrame(){ if (ZB) zbTime(); }
+
 // ================= DAHI HANDI (coop) : a human pyramid, everyone holds one level steady while the little one climbs to break the pot =================
 // Host: each level leans like a stick balanced upright (it falls away from the middle by itself, faster when the level below leans or the climber is on it).
 // Each player pushes their level left or right; past the limit the whole pyramid collapses. The crowd throws water to make it harder.
@@ -14170,6 +14710,7 @@ const HELP = {
   racer:{ g:'2 tours : frappez, gérez l\'essence, passez aux stands.', t:['Volant à gauche', 'Accélérer, Freiner, Frapper à droite'], k:[['← →', 'tourner'], ['↑', 'accélérer'], ['↓', 'freiner'], ['Espace', 'frapper']], tip:'Freinez avant les virages, pas dedans.' },
   mino:{ g:'Minotaure : attrapez-les tous. Les autres : sortez avant la fin.', t:['Doigt appuyé, glissez vers où aller'], k:[['ZQSD ou flèches', 'courir']], x:['🐂', 'la jauge et le cœur montent quand il approche'], tip:'La flèche verte montre la sortie, pas le chemin. Cul-de-sac ? Faites demi-tour tout de suite.' },
   carrom:{ g:'Rentrez les pions : blanc 1, noir 2, reine 5 (à couvrir).', t:['Glissez pour placer le palet', 'Tirez-le vers vous, lâchez'], k:[['← →', 'placer'], ['↑ ↓', 'viser'], ['Espace maintenu', 'puissance']], x:['🎯', 'un pion rentré : vous rejouez'], tip:'Visez le côté du pion opposé au trou : il part dans la direction du choc.' },
+  zombie:{ g:'Campeurs : enfermez les 2 zombies. Zombies : mordez jusqu\'à être autant qu\'eux.', t:['La nuit : touchez une tente', 'Le jour : annoncez, puis votez'], k:[['Souris', 'touchez les tentes et les boutons']], tip:'Tout le monde peut mentir sur ses indices… surtout les zombies !' },
   dahi:{ g:'Gardez votre étage droit : le grimpeur monte casser le pot.', t:['Maintenez ◀ ou ▶ pour ramener la bille au milieu'], k:[['← →', 'pousser votre étage']], x:['🏺', 'un étage qui penche trop, et tout s\'écroule'], tip:'Corrigez tôt et par petites touches : si vous attendez que ça penche fort, c\'est trop tard.' },
   leo:{ g:'Coloriez chaque tableau en 30 s, ensemble. Moyenne de 80 % : commande validée.', t:['Touchez un de vos pots', 'Peignez du doigt', 'Glissez la réglette si le tableau dépasse'], k:[['1 à 7', 'choisir un pot'], ['Souris', 'peindre'], ['Molette', 'faire défiler le tableau']], tip:'Vous ne pouvez pas tout peindre : annoncez vos couleurs et partagez-vous les zones.' },
   blob:{ g:'Le plus grand blob au bout de 3 minutes gagne.', t:['Glissez depuis votre blob pour pousser', 'Touchez-le pour le renforcer'], k:[['Souris', 'glisser pour pousser'], ['Clic', 'renforcer']], tip:'Passé la moitié de la boîte, seuls les flocons vous nourrissent : volez ceux des autres.' }
@@ -14232,6 +14773,8 @@ const BRIEF = {
     tip:'Coureurs : la flèche verte pointe vers la sortie la plus proche, à vol d\'oiseau. Quand le cœur s\'emballe, changez de couloir. Minotaure : il y a deux sorties très loin l\'une de l\'autre, inutile d\'en garder une, chassez !' },
   carrom:{ ctl:[['📱', 'Glissez le doigt sur votre ligne pour placer le palet. Puis posez le doigt sur le palet, tirez vers vous comme un lance-pierre et lâchez : plus vous tirez, plus il part fort.'], ['💻', '← → pour placer, ↑ ↓ pour viser, Espace maintenu puis relâché pour tirer.']],
     tip:'Un pion rentré fait rejouer. La reine rouge ne compte que si vous rentrez un autre pion juste après. Et gare au palet : s\'il tombe, c\'est une faute.' },
+  zombie:{ ctl:[['🌙', 'La nuit, touchez une tente : selon votre rôle, vous mordez, éclairez, protégez ou surveillez. Les campeurs touchent aussi une tente, pour que personne ne devine qui a un pouvoir.'], ['☀️', 'Le jour, annoncez avec les boutons ce que vous avez vu (ou faites semblant !), puis touchez « On vote ! ». Pour voter, touchez la tente de votre suspect.']],
+    tip:'La Lampe torche sait seulement qu\'un zombie est dans l\'une des deux tentes, pas laquelle. Si deux joueurs disent être la Lampe, l\'un des deux ment. Un joueur enfermé ou mordu montre son vrai rôle.' },
   dahi:{ ctl:[['📱', 'Maintenez le bouton ◀ ou ▶ pour ramener la bille de votre niveau au milieu. Lâchez dès qu\'elle y est.'], ['💻', '← → ou Q D.']],
     tip:'Votre étage est entouré de pointillés blancs. Il penche tout seul, et encore plus quand l\'étage du dessous penche ou quand le grimpeur passe sur vous. Gare aux seaux d\'eau de la foule, et quand le vent est annoncé, poussez contre lui !' },
   leo:{ ctl:[['📱', 'Touchez un de vos pots de couleur, puis peignez du doigt sur le tableau. Si le tableau est plus grand que l\'écran, faites-le défiler avec la réglette.'], ['💻', 'Choisissez un pot (clic ou touches 1 à 7) et peignez à la souris. La molette fait défiler les grands tableaux.']],
@@ -14518,6 +15061,7 @@ const MUS_GAME = {
   leo:{ k:62, m:'dor', bpm:88, deg:[0, 6, 3, 4], dr:'soft', steps:12, rh:3, lw:'triangle', lv:.08, aw:'triangle', av:.03 },
   mino:{ k:64, m:'phr', bpm:76, deg:[0, 1, 0, 6], dr:'heart', rh:0, lw:'sine', lv:.07, aw:'sine', av:.02, up:-12 },
   carrom:{ k:62, m:'mix', bpm:96, deg:[0, 6, 3, 0], dr:'tabla', steps:16, rh:2, lw:'triangle', lv:.08, aw:'sine', av:.03, drone:true },
+  zombie:{ k:57, m:'hmin', bpm:108, deg:[0, 5, 6, 4], dr:'heart', rh:0, lw:'sine', lv:.06, aw:'triangle', av:.03 },
   dahi:{ k:60, m:'bhai', bpm:132, deg:[0, 4, 3, 0], dr:'tabla', steps:16, rh:2, lw:'square', lv:.05, aw:'triangle', av:.03, drone:true }
 };
 const MUS_RH = [   // where the notes fall in a bar (1 = a note), by feel
@@ -14697,8 +15241,9 @@ function loadHist(){ try { const h = JSON.parse(store.get(HIST_KEY) || '[]'); re
 function saveGame(ranking, game){
   if (!Array.isArray(ranking) || !ranking.length || lastSaved === ranking) return;
   lastSaved = ranking;
+  if (game === 'zombie') ranking = ranking.filter(r => !r.npc);          // the camp's robots stay out of the leaderboard
   const h = loadHist();
-  h.unshift({ at:Date.now(), game:['pong','derby','naval','mole','curling','chairs','master','kabaddi','dodge','tank','sheep','drakkar','lumber','agility','galop','meduse','blob','racer','leo','mino','carrom','dahi'].includes(game) ? game : 'tetris', n:ranking.length,
+  h.unshift({ at:Date.now(), game:['pong','derby','naval','mole','curling','chairs','master','kabaddi','dodge','tank','sheep','drakkar','lumber','agility','galop','meduse','blob','racer','leo','mino','carrom','dahi','zombie'].includes(game) ? game : 'tetris', n:ranking.length,
     p:ranking.map(r => ({ name:String(r.name).slice(0,14), color:r.color, place:r.place|0, sc:r.sc|0, ln:r.ln|0, sent:r.sent|0, score:r.score|0, sync:r.sync|0, lives:r.lives|0, seats:r.seats|0, catches:r.catches|0, tank:r.tank|0, role:String(r.role || '').slice(0, 8), hits:r.hits|0, pts:r.pts|0, whacks:r.whacks|0, shots:r.shots|0, afloat:r.afloat|0, shapes:r.shapes|0, d:Math.round(r.d||0), t:+r.t||0, me:r.id === me.id, av:avOf(r) })) });
   store.set(HIST_KEY, JSON.stringify(h.slice(0, HIST_MAX)));
   sortTiles();
@@ -14810,6 +15355,7 @@ function frame(now){
   if (cur === 'mino') minoFrame(dt, now);
   if (cur === 'carrom') carromFrame(dt, now);
   if (cur === 'dahi') dahiFrame(dt, now);
+  if (cur === 'zombie') zombieFrame();
   if (cur === 'racer') racerFrame(dt, now);   // one bad frame must not freeze the race
   if (cur === 'tetris' && G && phase === 'count'){
     G.count -= dt/1000;
@@ -14972,7 +15518,7 @@ function backToLobby(){
     players = players.filter(p => p.id === 'h' || net.conns.has(p.id));
     sendLobby(true);                                       // everyone goes back
   } else {
-    phase = 'lobby'; $('scrEnd').hidden = true; G = null; PG = null; D = null; NV = null; ML = null; CU = null; MC = null; MM = null; KB = null; DB = null; TK = null; SHV = null; DK = null; if (LJ){ LJ = null; sawStop(); } AG = null; GP = null; MD = null; BL = null; RC = null; LA = null; MN = null; CM = null; DH = null; cur = null;
+    phase = 'lobby'; $('scrEnd').hidden = true; G = null; PG = null; D = null; NV = null; ML = null; CU = null; MC = null; MM = null; KB = null; DB = null; TK = null; SHV = null; DK = null; if (LJ){ LJ = null; sawStop(); } AG = null; GP = null; MD = null; BL = null; RC = null; LA = null; MN = null; CM = null; DH = null; ZB = null; HZ = null; cur = null;
     if (HM) moleClearTimers();
     show('scrLobby'); renderLobby();                      // wait there for the creator
   }
