@@ -14229,7 +14229,7 @@ function zombieRecv(m){
       ZB.votes = {}; ZB.myVote = null; sfx('myturn');
     } else if (m.ph === 'res'){
       ZB.votes = m.v && typeof m.v === 'object' ? m.v : ZB.votes;
-      if (m.out){ ZB.dead.set(String(m.out), { role:m.orole, how:'vote', day:ZB.day }); sfx('thud');
+      if (m.out){ ZB.dead.set(String(m.out), { role:m.orole, how:'vote', day:ZB.day }); sfx('thud'); if (m.orole === 'z') setTimeout(() => zbCard(true, String(m.out)), 900);
         boom('ENFERMÉ !', { size:42, x:.5, y:.35, pal:BOOM_COLORS[2], ms:1400, wrap:$('zbStage') }); }
       else { sfx('fail'); boom('ÉGALITÉ', { size:38, x:.5, y:.35, pal:BOOM_COLORS[3], ms:1200, wrap:$('zbStage') }); }
       ZB.news = m.out ? { k:'out', id:String(m.out), role:m.orole } : { k:'tie' };
@@ -14254,10 +14254,15 @@ function zombieRecv(m){
 let zbToastT = null;
 function zbToast(t){ const el = $('zbToast'); el.textContent = t; el.classList.add('on'); clearTimeout(zbToastT); zbToastT = setTimeout(() => el.classList.remove('on'), 2600); }
 // the role card: big at the start, and again whenever I touch my role chip
-function zbCard(open){
+function zbCard(open, unmask){
   const c = $('zbCard'); if (!ZB || !ZB.role){ c.hidden = true; return; }
+  if (unmask){                                          // a kitsune locked up: its true form appears for a moment
+    const ic = $('zbCardIc'); ic.textContent = ''; const im = document.createElement('img'); im.src = 'img/zb/role_z_true.webp'; im.alt = ''; im.width = 380; im.height = 380; ic.append(im);
+    $('zbCardName').textContent = '🦊 Démasqué !'; $('zbCardTxt').textContent = ''; $('zbCardTxt').append(zbNameEl(unmask), document.createTextNode(' était un kitsune !'));
+    $('zbCardMates').textContent = ''; c.hidden = false; clearTimeout(zbCard.t); zbCard.t = setTimeout(() => { c.hidden = true; }, 2800); return;
+  }
   const R = ZB_ROLES[ZB.role];
-  const ic = $('zbCardIc'); ic.textContent = ''; const im = document.createElement('img'); im.src = 'img/zb/role_' + ZB.role + '.webp'; im.alt = R.n; im.width = 360; im.height = 368; ic.append(im);
+  const ic = $('zbCardIc'); ic.textContent = ''; const im = document.createElement('img'); im.src = 'img/zb/role_' + ZB.role + '.webp'; im.alt = R.n; im.width = 380; im.height = 380; ic.append(im);
   $('zbCardName').textContent = R.ic + ' ' + R.n; $('zbCardTxt').textContent = R.d;
   const mt = $('zbCardMates'); mt.textContent = '';
   if (ZB.role === 'z' && ZB.mates.length){ const s = document.createElement('span'); s.textContent = 'L\'autre kitsune : '; mt.append(s, ...ZB.mates.map(zbNameEl)); }
