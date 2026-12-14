@@ -799,8 +799,29 @@ html,body{overscroll-behavior-y:none}   /* no pull-to-refresh: a reload would dr
 .zbstage.day{background:#8FD3FF url(img/zb/day.webp) center top/cover}
 .zbmsg{min-height:22px;margin:0 4px 8px;padding:6px 10px;background:rgba(255,255,255,.92);border:2px solid #000;border-radius:12px;font-weight:800;font-size:14px;line-height:1.3;box-shadow:2px 2px 0 #000}
 .zbmsg:empty{visibility:hidden}
-.zbgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 7px;padding-top:6px}
-.zbc{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 2px 6px;min-height:96px;border:3px solid #000;border-radius:0;background:#F4E3B5;box-shadow:3px 3px 0 #000;clip-path:polygon(50% 0,100% 14%,100% 100%,0 100%,0 14%);cursor:default;font:inherit;color:#111;transition:transform .12s,filter .2s,background .3s}
+.zbring{position:relative;height:clamp(350px,100vw,480px);margin-top:4px}
+.zbgrid{position:absolute;inset:0}
+.zbslot{position:absolute;width:76px;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center}
+.zbslot .zbq{position:absolute;bottom:calc(100% - 6px);left:50%;transform:translateX(-50%);width:max-content;max-width:118px;z-index:3}
+.zbslot .zbv{position:absolute;top:calc(100% - 4px);left:50%;transform:translateX(-50%);width:max-content;max-width:100px;z-index:3}
+/* the campfire: logs, flickering flames, sparks rising, a glow that breathes; only embers by day */
+.zbfire{position:absolute;left:50%;top:50%;width:90px;height:90px;transform:translate(-50%,-38%);pointer-events:none}
+.zbfire .glow{position:absolute;left:50%;top:60%;width:240px;height:170px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,60,.55),rgba(255,120,30,.18) 60%,transparent);animation:zbglow 1.6s ease-in-out infinite alternate}
+.zbfire b{position:absolute;bottom:8px;left:50%;width:64px;height:13px;margin-left:-32px;background:#6B3B1F;border:2px solid #000;border-radius:8px}
+.zbfire b+b{transform:rotate(24deg)}
+.zbfire b:first-of-type{transform:rotate(-24deg)}
+.zbfire i{position:absolute;bottom:16px;left:50%;width:34px;height:56px;margin-left:-17px;border-radius:50% 50% 45% 45%/62% 62% 38% 38%;background:radial-gradient(circle at 50% 78%,#FFF3B0 0 18%,#FFC52B 38%,#FF6A1A 70%,rgba(230,40,10,.0) 100%);transform-origin:50% 100%;animation:zbflame .55s ease-in-out infinite alternate;filter:drop-shadow(0 0 6px rgba(255,140,30,.8))}
+.zbfire i:nth-of-type(2){width:24px;height:40px;margin-left:-26px;animation-duration:.42s;animation-delay:-.2s}
+.zbfire i:nth-of-type(3){width:22px;height:36px;margin-left:5px;animation-duration:.48s;animation-delay:-.1s}
+.zbfire em{position:absolute;bottom:40px;left:50%;width:4px;height:4px;border-radius:50%;background:#FFD27A;opacity:0;animation:zbspark 1.8s linear infinite}
+.zbfire em:nth-of-type(2){margin-left:-12px;animation-delay:.6s}
+.zbfire em:nth-of-type(3){margin-left:10px;animation-delay:1.2s}
+@keyframes zbflame{0%{transform:scale(1,1) rotate(-3deg)}50%{transform:scale(.92,1.08) rotate(2deg)}100%{transform:scale(1.06,.9) rotate(4deg)}}
+@keyframes zbglow{from{opacity:.75;transform:translate(-50%,-50%) scale(.95)}to{opacity:1;transform:translate(-50%,-50%) scale(1.05)}}
+@keyframes zbspark{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(8px,-70px)}}
+.day .zbfire i{transform:scale(.45);opacity:.55;animation:none}
+.day .zbfire .glow,.day .zbfire em{display:none}
+.zbc{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;gap:3px;padding:15px 2px 5px;min-height:84px;border:3px solid #000;border-radius:0;background:#F4E3B5;box-shadow:3px 3px 0 #000;clip-path:polygon(50% 0,100% 14%,100% 100%,0 100%,0 14%);cursor:default;font:inherit;color:#111;transition:transform .12s,filter .2s,background .3s}
 .night .zbc{background:#5B4E9A;color:#fff}
 .zbc.can{cursor:pointer}
 .zbc.can:active{transform:scale(.95);filter:brightness(1.12)}
@@ -844,8 +865,8 @@ html,body{overscroll-behavior-y:none}   /* no pull-to-refresh: a reload would dr
 #zbCardMates{font-weight:900}
 @keyframes zbpop{from{opacity:0;transform:scale(.3);filter:blur(6px)}}
 #zbTime.low{background:#E3262B;color:#fff;border-color:#fff}
-@media (max-width:420px){.zbgrid{gap:10px 4px}.zbf{width:40px;height:40px;border-width:3px}.zbc{min-height:88px;padding-top:14px}.zbbar button{font-size:17px}}
-@media (prefers-reduced-motion:reduce){.zbq,.zbv i,.zbcin,.zbcic img{animation:none}.zbc,.zbstage{transition:none}}
+@media (max-width:420px){.zbslot{width:64px}.zbf{width:38px;height:38px;border-width:3px}.zbc{min-height:76px;padding-top:13px}.zbnm{font-size:10px}.zbbar button{font-size:17px}}
+@media (prefers-reduced-motion:reduce){.zbq,.zbv i,.zbcin,.zbcic img,.zbfire *{animation:none}.zbc,.zbstage{transition:none}}
 
 /* ---- dahi handi ---- */
 #dhWrap,.dhhead,#dhBtns{width:min(100%,48vh,540px)}
@@ -1550,7 +1571,7 @@ html,body{overscroll-behavior-y:none}   /* no pull-to-refresh: a reload would dr
     <div class="nvhead zbhead"><div class="nvturn" id="zbHead">Colonie Zombie</div><div class="dkchips"><button class="cuend zbme" id="zbMe" aria-label="Voir mon rôle">…</button><span class="cuend" id="zbDay">🌙 1</span><span class="cuend" id="zbTime">⏱ 0</span></div></div>
     <div class="zbstage night" id="zbStage">
       <div class="zbmsg" id="zbMsg" aria-live="polite"></div>
-      <div class="zbgrid" id="zbGrid" aria-label="Les tentes du camp"></div>
+      <div class="zbring"><div class="zbfire" aria-hidden="true"><span class="glow"></span><b></b><b></b><i></i><i></i><i></i><em></em><em></em><em></em></div><div class="zbgrid" id="zbGrid" aria-label="Les tentes du camp"></div></div>
       <div class="toast pm" id="zbToast" aria-live="polite"></div>
       <div class="zbcard" id="zbCard" hidden role="dialog" aria-label="Votre rôle"><div class="zbcin"><div class="zbcic" id="zbCardIc"></div><b id="zbCardName"></b><p id="zbCardTxt"></p><div id="zbCardMates"></div><small>Touchez pour fermer</small></div></div>
     </div>
@@ -14327,7 +14348,11 @@ function zbRender(){
   const myClaims = {}; for (const c of ZB.claims) myClaims[c.by] = c;
   const votesOn = {}; for (const [v, t] of Object.entries(ZB.votes || {})) (votesOn[t] = votesOn[t] || []).push(v);
   const sel = ZB.compose ? ZB.compose.sel : ZB.ph === 'night' ? (ZB.role === 'lamp' ? ZB.sel : ZB.act || []) : ZB.ph === 'vote' && ZB.myVote ? [ZB.myVote] : [];
-  for (const p of ZB.pl){
+  // the tents stand in a ring around the campfire, mine at the bottom, nearest to the thumb
+  const mi = Math.max(0, ZB.pl.findIndex(q => q.id === me.id)), N = ZB.pl.length;
+  for (const [pi, p] of ZB.pl.entries()){
+    const ang = Math.PI/2 + ((pi - mi + N) % N)*2*Math.PI/N, slot = document.createElement('div'); slot.className = 'zbslot';
+    slot.style.left = (50 + 41*Math.cos(ang)) + '%'; slot.style.top = (50 + 39*Math.sin(ang)) + '%';
     const b = document.createElement('button'); b.className = 'zbc'; b.dataset.id = p.id;
     const dead = !ZB.alive.has(p.id), d = ZB.dead.get(p.id), revealed = d ? d.role : ZB.reveal ? ZB.reveal[p.id] : null;
     if (dead) b.classList.add('dead');
@@ -14345,14 +14370,15 @@ function zbRender(){
     if (dead){ const x = document.createElement('span'); x.className = 'zbx'; x.textContent = d && d.how === 'vote' ? '🔒' : '✝'; b.append(x); }
     if (ZB.zpick && ZB.zpick.a === p.id && ZB.ph === 'night'){ const z = document.createElement('span'); z.className = 'zbzp'; z.textContent = '🧟'; b.append(z); }
     if (ZB.ready.has(p.id) && ZB.ph === 'day'){ const r = document.createElement('span'); r.className = 'zbok'; r.textContent = '✋'; b.append(r); }
-    if (myClaims[p.id] && (ZB.ph === 'day' || ZB.ph === 'vote')) b.append(zbClaimText(myClaims[p.id]));
+    slot.append(b);
+    if (myClaims[p.id] && (ZB.ph === 'day' || ZB.ph === 'vote')) slot.append(zbClaimText(myClaims[p.id]));
     if (votesOn[p.id] && (ZB.ph === 'vote' || ZB.ph === 'res')){
       const v = document.createElement('span'); v.className = 'zbv';
       for (const vid of votesOn[p.id]){ const q = zbP(vid); const i = document.createElement('i'); if (q){ i.style.borderColor = q.color; i.style.backgroundColor = q.color; if (q.av !== null) i.style.backgroundImage = 'url(' + avSrc(q.av) + ')'; } v.append(i); }
-      b.append(v);
+      slot.append(v);
     }
     b.onclick = () => zbTap(p.id);
-    grid.append(b);
+    grid.append(slot);
   }
   // the buttons of the day, and my notes from the night
   const bar = $('zbBar'); bar.hidden = !(ZB.ph === 'day' && alive && !ZB.over);
