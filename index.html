@@ -875,6 +875,14 @@ html,body{overscroll-behavior-y:none}   /* no pull-to-refresh: a reload would dr
 .zbslot{width:100px}
 .zbx{top:30%}
 @media (max-width:420px){.zbslot{width:82px}}
+/* the countdown bar along the bottom of a game's status bar */
+.gtime{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.14);pointer-events:none;overflow:hidden}
+.gtime[hidden]{display:none}
+.gtime.sib{position:relative;left:auto;right:auto;width:100%;margin-top:-8px;height:5px;z-index:1;background:rgba(255,255,255,.25);box-sizing:border-box;border:0 3px solid #000}
+.gtime i{display:block;height:100%;background:#3DDC97;transform-origin:left center;transition:transform .25s linear,background .4s}
+.gtime i.mid{background:#FF9A1F}
+.gtime i.low{background:#E3262B}
+@media (prefers-reduced-motion:reduce){.gtime i{transition:none}}
 /* the time running down: a thin bar under the status line */
 .zbtimebar{width:min(100%,660px);height:8px;margin:6px auto 4px;background:#1B1440;border:2px solid #000;box-sizing:border-box;overflow:hidden}
 .zbtimebar i{display:block;height:100%;background:#3DDC97;transform-origin:left center;transition:background .4s}
@@ -14549,6 +14557,38 @@ $('zbTxt').onkeydown = e => { if (e.key === 'Enter'){ e.preventDefault(); zbSend
 // ready on the role card, done at night
 const zbDoneTap = e => { if (e) e.stopPropagation(); if (!ZB) return; sfx('ok'); toHost({ t:'zb_done' }); ZB.ready.add(me.id); if (ZB.ph === 'roles') zbCard(false); zbRender(); };
 $('zbDone').onclick = zbDoneTap; $('zbCardReady').onclick = zbDoneTap;
+
+
+// ---- a thin bar that runs down under every game's countdown. It reads the timer each game already shows,
+// learns its starting value, and appears only for counts that go down (a stopwatch that counts up gets none). ----
+const TB_IDS = ['agTime', 'blTime', 'cmTime', 'cuTime', 'dTime', 'dbTime', 'dhTime', 'laTime', 'ljTime', 'mlTime', 'mmTime', 'mnTime', 'nvTime', 'rcPickTime', 'tkTime', 'agPickHead', 'gpPickHead'];
+function tbParse(t){
+  t = String(t || '').trim(); let m = t.match(/(\d+):(\d{2})/); if (m) return +m[1]*60 + +m[2];
+  m = t.match(/^[^\w\d]{0,4}(\d+(?:[.,]\d+)?)\s*s?$/) || t.match(/·\s*(\d+)\s*s\s*$/); return m ? parseFloat(m[1].replace(',', '.')) : null;     // '⏱ 12', '12 s', or a title ending '· 8 s'
+}
+function timeBars(){
+  for (const id of TB_IDS){
+    const el = $(id); if (!el) continue;
+    const st = el._tb || (el._tb = { last:null, max:0, up:0, down:0 }), v = el.offsetParent ? tbParse(el.textContent) : null;
+    let bar = el._tbBar; if (bar && !bar.isConnected) bar = el._tbBar = null;
+    if (v === null){ if (bar) bar.hidden = true; st.last = null; st.down = 0; continue; }
+    if (st.last === null || v > st.last + .5){ st.max = v; st.up = st.last === null ? 0 : st.up + 1; st.down = 0; }
+    else if (v < st.last){ st.down++; st.up = 0; }
+    st.last = v;
+    const show = st.down > 0 && st.max > 0;
+    if (!bar && show){
+      const host = el.closest('.nvhead, .dhead, .gppick > .nvturn') || el.parentElement;
+      bar = el._tbBar = document.createElement('div'); bar.className = 'gtime'; bar.setAttribute('aria-hidden', 'true'); bar.append(document.createElement('i'));
+      if (host === el){ bar.classList.add('sib'); el.after(bar); }          // a title that rewrites its own text: the bar goes just under it
+      else { if (getComputedStyle(host).position === 'static') host.style.position = 'relative'; host.append(bar); }
+    }
+    if (!bar) continue;
+    bar.hidden = !show; if (!show) continue;
+    const fr = Math.max(0, Math.min(1, v/st.max)), i = bar.firstChild;
+    i.style.transform = 'scaleX(' + fr.toFixed(3) + ')'; i.className = fr < .2 ? 'low' : fr < .5 ? 'mid' : '';
+  }
+}
+setInterval(timeBars, 250);
 
 // ---- the campfire ----
 const ZBF = { sp:[], sm:[], last:0, calm:typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches };
