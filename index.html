@@ -804,23 +804,12 @@ html,body{overscroll-behavior-y:none}   /* no pull-to-refresh: a reload would dr
 .zbslot{position:absolute;width:76px;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center}
 .zbslot .zbq{position:absolute;bottom:calc(100% - 6px);left:50%;transform:translateX(-50%);width:max-content;max-width:118px;z-index:3}
 .zbslot .zbv{position:absolute;top:calc(100% - 4px);left:50%;transform:translateX(-50%);width:max-content;max-width:100px;z-index:3}
-/* the campfire: logs, flickering flames, sparks rising, a glow that breathes; only embers by day */
-.zbfire{position:absolute;left:50%;top:50%;width:90px;height:90px;transform:translate(-50%,-38%);pointer-events:none}
-.zbfire .glow{position:absolute;left:50%;top:60%;width:240px;height:170px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,60,.55),rgba(255,120,30,.18) 60%,transparent);animation:zbglow 1.6s ease-in-out infinite alternate}
-.zbfire b{position:absolute;bottom:8px;left:50%;width:64px;height:13px;margin-left:-32px;background:#6B3B1F;border:2px solid #000;border-radius:8px}
-.zbfire b+b{transform:rotate(24deg)}
-.zbfire b:first-of-type{transform:rotate(-24deg)}
-.zbfire i{position:absolute;bottom:16px;left:50%;width:34px;height:56px;margin-left:-17px;border-radius:50% 50% 45% 45%/62% 62% 38% 38%;background:radial-gradient(circle at 50% 78%,#FFF3B0 0 18%,#FFC52B 38%,#FF6A1A 70%,rgba(230,40,10,.0) 100%);transform-origin:50% 100%;animation:zbflame .55s ease-in-out infinite alternate;filter:drop-shadow(0 0 6px rgba(255,140,30,.8))}
-.zbfire i:nth-of-type(2){width:24px;height:40px;margin-left:-26px;animation-duration:.42s;animation-delay:-.2s}
-.zbfire i:nth-of-type(3){width:22px;height:36px;margin-left:5px;animation-duration:.48s;animation-delay:-.1s}
-.zbfire em{position:absolute;bottom:40px;left:50%;width:4px;height:4px;border-radius:50%;background:#FFD27A;opacity:0;animation:zbspark 1.8s linear infinite}
-.zbfire em:nth-of-type(2){margin-left:-12px;animation-delay:.6s}
-.zbfire em:nth-of-type(3){margin-left:10px;animation-delay:1.2s}
-@keyframes zbflame{0%{transform:scale(1,1) rotate(-3deg)}50%{transform:scale(.92,1.08) rotate(2deg)}100%{transform:scale(1.06,.9) rotate(4deg)}}
+/* the campfire, drawn on a canvas: stones, crossed logs, outlined comic flames that sway, sparks; embers and smoke by day */
+.zbfire{position:absolute;left:50%;top:50%;width:clamp(140px,40vw,190px);transform:translate(-50%,-56%);pointer-events:none}
+.zbfire canvas{position:relative;display:block;width:100%;height:auto}
+.zbfire .glow{position:absolute;left:50%;top:72%;width:260%;height:150%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,60,.5),rgba(255,120,30,.16) 60%,transparent);animation:zbglow 1.6s ease-in-out infinite alternate}
 @keyframes zbglow{from{opacity:.75;transform:translate(-50%,-50%) scale(.95)}to{opacity:1;transform:translate(-50%,-50%) scale(1.05)}}
-@keyframes zbspark{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(8px,-70px)}}
-.day .zbfire i{transform:scale(.45);opacity:.55;animation:none}
-.day .zbfire .glow,.day .zbfire em{display:none}
+.day .zbfire .glow{display:none}
 .zbc{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;gap:3px;padding:15px 2px 5px;min-height:84px;border:3px solid #000;border-radius:0;background:#F4E3B5;box-shadow:3px 3px 0 #000;clip-path:polygon(50% 0,100% 14%,100% 100%,0 100%,0 14%);cursor:default;font:inherit;color:#111;transition:transform .12s,filter .2s,background .3s}
 .night .zbc{background:#5B4E9A;color:#fff}
 .zbc.can{cursor:pointer}
@@ -866,7 +855,7 @@ html,body{overscroll-behavior-y:none}   /* no pull-to-refresh: a reload would dr
 @keyframes zbpop{from{opacity:0;transform:scale(.3);filter:blur(6px)}}
 #zbTime.low{background:#E3262B;color:#fff;border-color:#fff}
 @media (max-width:420px){.zbslot{width:64px}.zbf{width:38px;height:38px;border-width:3px}.zbc{min-height:76px;padding-top:13px}.zbnm{font-size:10px}.zbbar button{font-size:17px}}
-@media (prefers-reduced-motion:reduce){.zbq,.zbv i,.zbcin,.zbcic img,.zbfire *{animation:none}.zbc,.zbstage{transition:none}}
+@media (prefers-reduced-motion:reduce){.zbq,.zbv i,.zbcin,.zbcic img,.zbfire .glow{animation:none}.zbc,.zbstage{transition:none}}
 
 /* ---- dahi handi ---- */
 #dhWrap,.dhhead,#dhBtns{width:min(100%,48vh,540px)}
@@ -1571,7 +1560,7 @@ html,body{overscroll-behavior-y:none}   /* no pull-to-refresh: a reload would dr
     <div class="nvhead zbhead"><div class="nvturn" id="zbHead">Colonie Zombie</div><div class="dkchips"><button class="cuend zbme" id="zbMe" aria-label="Voir mon rôle">…</button><span class="cuend" id="zbDay">🌙 1</span><span class="cuend" id="zbTime">⏱ 0</span></div></div>
     <div class="zbstage night" id="zbStage">
       <div class="zbmsg" id="zbMsg" aria-live="polite"></div>
-      <div class="zbring"><div class="zbfire" aria-hidden="true"><span class="glow"></span><b></b><b></b><i></i><i></i><i></i><em></em><em></em><em></em></div><div class="zbgrid" id="zbGrid" aria-label="Les tentes du camp"></div></div>
+      <div class="zbring"><div class="zbfire" aria-hidden="true"><span class="glow"></span><canvas id="zbFireCv" width="400" height="440"></canvas></div><div class="zbgrid" id="zbGrid" aria-label="Les tentes du camp"></div></div>
       <div class="toast pm" id="zbToast" aria-live="polite"></div>
       <div class="zbcard" id="zbCard" hidden role="dialog" aria-label="Votre rôle"><div class="zbcin"><div class="zbcic" id="zbCardIc"></div><b id="zbCardName"></b><p id="zbCardTxt"></p><div id="zbCardMates"></div><small>Touchez pour fermer</small></div></div>
     </div>
@@ -14413,7 +14402,58 @@ for (const [id, r] of [['zbYes', true], ['zbNo', false]]) $(id).onclick = () => 
 };
 // the yes/no labels follow what is being announced
 const zbChooseLabels = () => { if (!ZB || !ZB.compose) return; const l = ZB.compose.k === 'lamp'; $('zbYes').textContent = l ? '🧟 Un zombie là' : '🚶 Sorti'; $('zbNo').textContent = l ? '✅ Personne' : '💤 Resté'; };
-function zombieFrame(){ if (ZB) zbTime(); }
+
+// ---- the campfire ----
+const ZBF = { sp:[], sm:[], last:0, calm:typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches };
+function zbFire(now){
+  const cv = $('zbFireCv'); if (!cv || !ZB || cv.offsetParent === null) return;
+  const c = cv.getContext('2d'), t = ZBF.calm ? 0 : now/1000, dt = Math.min(.05, ZBF.last ? (now - ZBF.last)/1000 : 0); ZBF.last = now;
+  const day = !(ZB.ph === 'night' || ZB.ph === 'roles'), cx = 100, y0 = 176;
+  c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 200, 220);
+  const stone = (x, y, r) => { c.beginPath(); c.ellipse(x, y, r, r*.7, 0, 0, Math.PI*2); c.fillStyle = '#8E8B96'; c.fill(); c.lineWidth = 2.5; c.strokeStyle = '#000'; c.stroke();
+    c.beginPath(); c.ellipse(x - r*.25, y - r*.2, r*.4, r*.22, 0, 0, Math.PI*2); c.fillStyle = 'rgba(255,255,255,.35)'; c.fill(); };
+  const ring = k => { for (let i = 0; i < 12; i++){ const a = i/12*Math.PI*2, x = cx + 66*Math.cos(a), y = y0 + 16 + 17*Math.sin(a); if ((Math.sin(a) < 0) === (k === 0)) stone(x, y, 11 + (i % 3)*2); } };
+  ring(0);                                                                 // the stones behind
+  // two crossed logs
+  for (const r of [-.38, .38]){
+    c.save(); c.translate(cx, y0 + 6); c.rotate(r);
+    c.beginPath(); if (c.roundRect) c.roundRect(-58, -10, 116, 20, 10); else c.rect(-58, -10, 116, 20); c.fillStyle = '#7A4423'; c.fill(); c.lineWidth = 3; c.strokeStyle = '#000'; c.stroke();
+    c.beginPath(); c.moveTo(-40, -2); c.lineTo(10, -2); c.moveTo(-10, 4); c.lineTo(36, 4); c.lineWidth = 1.5; c.strokeStyle = '#4A2410'; c.stroke();
+    c.beginPath(); c.ellipse(r < 0 ? -55 : 55, 0, 6, 9, 0, 0, Math.PI*2); c.fillStyle = '#D9A066'; c.fill(); c.lineWidth = 2.5; c.strokeStyle = '#000'; c.stroke();
+    c.restore();
+  }
+  if (!day){
+    // the flames: four outlined tongues one inside the other, plus two small ones on the sides, each swaying and breathing
+    const tongue = (x, w, h, col, ph, out) => {
+      const hh = h*(1 + .13*Math.sin(t*9 + ph) + .07*Math.sin(t*14.3 + ph*2)), sw = 7*Math.sin(t*5.2 + ph) + 4*Math.sin(t*11.7 + ph);
+      c.beginPath(); c.moveTo(x - w, y0);
+      c.bezierCurveTo(x - w*1.1, y0 - hh*.45, x + sw*.4 - w*.35, y0 - hh*.75, x + sw, y0 - hh);
+      c.bezierCurveTo(x + sw*.4 + w*.35, y0 - hh*.75, x + w*1.1, y0 - hh*.45, x + w, y0);
+      c.closePath(); c.fillStyle = col; c.fill();
+      if (out){ c.lineWidth = 3; c.strokeStyle = '#3A0E00'; c.lineJoin = 'round'; c.stroke(); }
+    };
+    tongue(cx - 26, 13, 50, '#E8381C', 1.7, true); tongue(cx + 27, 12, 46, '#E8381C', 3.1, true);
+    tongue(cx - 26, 7, 28, '#FFB12B', 1.9, false); tongue(cx + 27, 6, 25, '#FFB12B', 3.3, false);
+    tongue(cx, 34, 112, '#E8381C', 0, true); tongue(cx, 26, 86, '#FF8A1F', .6, false); tongue(cx, 18, 62, '#FFD23F', 1.1, false); tongue(cx, 10, 36, '#FFF6C8', 1.5, false);
+    // sparks
+    if (!ZBF.calm){ if (Math.random() < dt*14) ZBF.sp.push({ x:cx + (Math.random() - .5)*34, y:y0 - 40, vx:(Math.random() - .5)*24, vy:-(45 + Math.random()*55), l:1.2 + Math.random()*.9, a:0 }); }
+    c.globalCompositeOperation = 'lighter';
+    for (const p of ZBF.sp){ p.a += dt; p.x += (p.vx + 14*Math.sin(t*6 + p.y*.05))*dt; p.y += p.vy*dt; const k = 1 - p.a/p.l;
+      if (k > 0){ c.beginPath(); c.arc(p.x, p.y, 1.6 + 1.4*k, 0, Math.PI*2); c.fillStyle = 'rgba(255,' + (190 + 50*k | 0) + ',90,' + k.toFixed(2) + ')'; c.fill(); } }
+    c.globalCompositeOperation = 'source-over';
+    ZBF.sp = ZBF.sp.filter(p => p.a < p.l);
+  } else {
+    // by day: glowing embers on the logs and a thin smoke
+    for (let i = 0; i < 6; i++){ const x = cx - 30 + i*12, y = y0 + 2 + (i % 2)*5, k = .5 + .5*Math.sin(t*3 + i*1.7);
+      c.beginPath(); c.arc(x, y, 3 + k*1.5, 0, Math.PI*2); c.fillStyle = 'rgba(255,' + (90 + 80*k | 0) + ',30,.95)'; c.fill(); }
+    if (!ZBF.calm && Math.random() < dt*3) ZBF.sm.push({ x:cx + (Math.random() - .5)*16, y:y0 - 8, r:6, a:0, l:3 + Math.random() });
+    for (const p of ZBF.sm){ p.a += dt; p.y -= 22*dt; p.x += 6*Math.sin(t*1.3 + p.a)*dt; p.r += 7*dt; const k = 1 - p.a/p.l;
+      if (k > 0){ c.beginPath(); c.arc(p.x, p.y, p.r, 0, Math.PI*2); c.fillStyle = 'rgba(235,235,240,' + (.32*k).toFixed(2) + ')'; c.fill(); } }
+    ZBF.sm = ZBF.sm.filter(p => p.a < p.l);
+  }
+  ring(1);                                                                 // the stones in front
+}
+function zombieFrame(){ if (ZB){ zbTime(); zbFire(performance.now()); } }
 
 // ================= DAHI HANDI (coop) : a human pyramid, everyone holds one level steady while the little one climbs to break the pot =================
 // Host: each level leans like a stick balanced upright (it falls away from the middle by itself, faster when the level below leans or the climber is on it).
