@@ -880,6 +880,14 @@ html,body{overscroll-behavior-y:none}   /* no pull-to-refresh: a reload would dr
 .zbcin .zbbigname{display:block;font-family:var(--display);font-size:38px;letter-spacing:1px;line-height:1.05;-webkit-text-stroke:1.5px #000;text-shadow:3px 3px 0 #000}
 .zbcard.news .zbcin{box-shadow:7px 7px 0 #4FC3FF}
 @media (prefers-reduced-motion:reduce){.zbbigface{animation:none}}
+/* a bewitched tent trembles now and then, under its foxfire */
+.zbslot:has(.spell) .zbc{animation:zbshake 2.6s ease-in-out infinite}
+@keyframes zbshake{0%,62%,100%{transform:rotate(0)}66%{transform:rotate(-5deg)}70%{transform:rotate(5deg)}74%{transform:rotate(-4deg)}78%{transform:rotate(3deg)}82%{transform:rotate(-1deg)}86%{transform:rotate(0)}}
+.zbslot:has(.spell) .zbx{animation:zbspin 3s linear infinite;color:#4FC3FF}
+@keyframes zbspin{to{transform:translateX(-50%) rotate(360deg)}}
+.zbbigzz{animation:zbspin2 3s linear infinite}
+@keyframes zbspin2{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.zbslot:has(.spell) .zbc,.zbslot:has(.spell) .zbx,.zbbigzz{animation:none}}
 /* the countdown bar along the bottom of a game's status bar */
 .gtime{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.14);pointer-events:none;overflow:hidden}
 .gtime[hidden]{display:none}
@@ -14356,7 +14364,7 @@ function zbAnnounce(id, role){
   const ic = $('zbCardIc'); ic.textContent = '';
   const f = document.createElement('span'); f.className = 'zbbigface'; f.style.borderColor = p.color; f.style.backgroundColor = p.color;
   if (p.av !== null) f.style.backgroundImage = 'url(' + avSrc(p.av) + ')';
-  const z = document.createElement('span'); z.className = 'zbbigzz'; z.textContent = '💤'; f.append(z); ic.append(f);
+  const z = document.createElement('span'); z.className = 'zbbigzz'; z.textContent = '🌀'; f.append(z); ic.append(f);
   $('zbCardName').textContent = '🦊 ENSORCELÉ !';
   const t = $('zbCardTxt'); t.textContent = ''; const n = zbNameEl(id); n.classList.add('zbbigname'); t.append(n);
   const R = ZB_ROLES[role]; $('zbCardMates').textContent = R ? tr('C\'était : ') + R.ic + ' ' + R.n : '';
@@ -14499,7 +14507,7 @@ function zbRender(){
     const tag = document.createElement('span'); tag.className = 'zbtag';
     tag.textContent = revealed && ZB_ROLES[revealed] ? ZB_ROLES[revealed].ic : (ZB.role === 'z' && ZB.mates.includes(p.id)) ? '🦊' : p.npc ? '🤖' : '';
     if (tag.textContent) b.append(tag);
-    const deadMark = dead ? (d && d.how === 'vote' ? '🔒' : '💤') : '';
+    const deadMark = dead ? (d && d.how === 'vote' ? '🔒' : '🌀') : (p.id === me.id && ZB.ph === 'night' && ZB.role === 'camp' && !ZB.over ? '💤' : '');   // 🌀 bewitched; 💤 only for me, a camper asleep
     if (ZB.zpick && ZB.zpick.a === p.id && ZB.ph === 'night'){ const z = document.createElement('span'); z.className = 'zbzp'; z.textContent = '🦊'; b.append(z); }
     if (ZB.ready.has(p.id) && ZB.ph === 'roles'){ const r = document.createElement('span'); r.className = 'zbok'; r.textContent = '✅'; b.append(r); }
     slot.append(b);
