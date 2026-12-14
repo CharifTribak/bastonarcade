@@ -875,6 +875,11 @@ html,body{overscroll-behavior-y:none}   /* no pull-to-refresh: a reload would dr
 .zbslot{width:100px}
 .zbx{top:30%}
 @media (max-width:420px){.zbslot{width:82px}}
+.zbbigface{position:relative;display:block;width:150px;height:150px;margin:2px auto 8px;border-radius:50%;border:8px solid;box-shadow:0 0 0 3px #000,0 0 26px 8px rgba(80,190,255,.75);background-size:cover;background-position:center;animation:zbmask .7s cubic-bezier(.6,0,.2,1) both}
+.zbbigzz{position:absolute;right:-12px;top:-14px;font-size:40px;filter:drop-shadow(2px 2px 0 #000)}
+.zbcin .zbbigname{display:block;font-family:var(--display);font-size:38px;letter-spacing:1px;line-height:1.05;-webkit-text-stroke:1.5px #000;text-shadow:3px 3px 0 #000}
+.zbcard.news .zbcin{box-shadow:7px 7px 0 #4FC3FF}
+@media (prefers-reduced-motion:reduce){.zbbigface{animation:none}}
 /* the countdown bar along the bottom of a game's status bar */
 .gtime{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.14);pointer-events:none;overflow:hidden}
 .gtime[hidden]{display:none}
@@ -14078,13 +14083,17 @@ function zbSoon(){ const tok = HZ.tok; zbLater(() => { if (HZ.tok === tok) zbEnd
 const zbHumansAlive = () => [...HZ.alive].filter(id => !zbIsBot(id));
 function zbCheck(){
   if (HZ.ph === 'roles' && zbHumansAlive().every(id => HZ.ready.has(id))) zbSoon();
-  else if (HZ.ph === 'night' && [...HZ.alive].every(id => HZ.done.has(id))) zbSoon();
+  else if (HZ.ph === 'night' && Date.now() >= HZ.nightMin && [...HZ.alive].every(id => HZ.done.has(id))) zbSoon();
   else if (HZ.ph === 'vote' && [...HZ.alive].every(id => HZ.votes[id])) zbSoon();
 }
 // night
 function zbNight(){
   HZ.day++; HZ.act = {}; HZ.acted = new Set(); HZ.done = new Set(); HZ.said = {};
+  // campers just sleep; the night lasts at least a random 15 to 40 s, so its length gives away nothing
+  for (const id of HZ.alive) if (HZ.role[id] === 'camp') HZ.done.add(id);
+  const minMs = 15000 + Math.random()*25000; HZ.nightMin = Date.now() + minMs;
   zbPhase('night', ZB_T.night, null, zbDawn);
+  zbLater(zbCheck, minMs + 50);
   for (const id of HZ.alive) if (zbIsBot(id)) zbLater(() => { if (HZ.ph === 'night' && HZ.alive.has(id)){ zbBotNight(id); HZ.done.add(id); zbCheck(); } }, 2000 + Math.random()*7000);
 }
 function zbAct(id, m){
@@ -14103,7 +14112,7 @@ function zbAct(id, m){
 function zbDone(id){                                   // "Ready" on the role card, "Done" at night
   if (!HZ || !HZ.alive.has(id)) return;
   if (HZ.ph === 'roles'){ HZ.ready.add(id); broadcast({ t:'zb_ready', ids:[...HZ.ready] }); }
-  else if (HZ.ph === 'night' && HZ.acted.has(id)){ HZ.done.add(id); broadcast({ t:'zb_ready', ids:[...HZ.done] }); }
+  else if (HZ.ph === 'night' && HZ.acted.has(id)) HZ.done.add(id);           // kept secret: who has finished could hint at who has a power
   zbCheck();
 }
 function zbTell(id, res){
@@ -14304,7 +14313,7 @@ function zombieRecv(m){
     } else if (m.ph === 'morn'){
       ZB.lastHeal = ZB.role === 'heal' && ZB.act ? ZB.act[0] : null;
       if (m.victim){ ZB.dead.set(String(m.victim), { role:m.vrole, how:'bite', day:ZB.day }); sfx('thud');
-        boom('ENSORCELÉ !', { size:44, x:.5, y:.35, pal:BOOM_COLORS[2], ms:1400, wrap:$('zbStage') }); }
+        zbAnnounce(String(m.victim), m.vrole); }
       else if (m.saved){ sfx('finish'); boom('SAUVÉ !', { size:42, x:.5, y:.35, pal:BOOM_COLORS[0], ms:1300, wrap:$('zbStage') }); }
       else { sfx('ok'); boom('NUIT CALME', { size:36, x:.5, y:.35, pal:BOOM_COLORS[3], ms:1200, wrap:$('zbStage') }); }
       ZB.news = m.victim ? { k:'bite', id:String(m.victim), role:m.vrole } : { k:m.saved ? 'saved' : 'calm' };
@@ -14341,6 +14350,19 @@ function zombieRecv(m){
 let zbToastT = null;
 function zbToast(t){ const el = $('zbToast'); el.textContent = t; el.classList.add('on'); clearTimeout(zbToastT); zbToastT = setTimeout(() => el.classList.remove('on'), 2600); }
 // the role card: big at the start, and again whenever I touch my role chip
+// the morning news, big: the bewitched player's face in its colour ring, their name, what they were
+function zbAnnounce(id, role){
+  const p = zbP(id), c = $('zbCard'); if (!p) return;
+  const ic = $('zbCardIc'); ic.textContent = '';
+  const f = document.createElement('span'); f.className = 'zbbigface'; f.style.borderColor = p.color; f.style.backgroundColor = p.color;
+  if (p.av !== null) f.style.backgroundImage = 'url(' + avSrc(p.av) + ')';
+  const z = document.createElement('span'); z.className = 'zbbigzz'; z.textContent = '💤'; f.append(z); ic.append(f);
+  $('zbCardName').textContent = '🦊 ENSORCELÉ !';
+  const t = $('zbCardTxt'); t.textContent = ''; const n = zbNameEl(id); n.classList.add('zbbigname'); t.append(n);
+  const R = ZB_ROLES[role]; $('zbCardMates').textContent = R ? tr('C\'était : ') + R.ic + ' ' + R.n : '';
+  $('zbCardReady').hidden = true; c.hidden = false; c.classList.add('news');
+  clearTimeout(zbCard.t); zbCard.t = setTimeout(() => { c.hidden = true; c.classList.remove('news'); }, 3600);
+}
 function zbCard(open, unmask){
   const c = $('zbCard'); if (!ZB || !ZB.role){ c.hidden = true; return; }
   if (unmask){                                          // a kitsune locked up: its true form appears for a moment
@@ -14348,7 +14370,7 @@ function zbCard(open, unmask){
     $('zbCardName').textContent = '🦊 Démasqué !'; $('zbCardTxt').textContent = ''; $('zbCardTxt').append(zbNameEl(unmask), document.createTextNode(' était un kitsune !'));
     $('zbCardMates').textContent = ''; c.hidden = false; clearTimeout(zbCard.t); zbCard.t = setTimeout(() => { c.hidden = true; }, 2800); return;
   }
-  const R = ZB_ROLES[ZB.role];
+  const R = ZB_ROLES[ZB.role]; c.classList.remove('news');
   const ic = $('zbCardIc'); ic.textContent = ''; const im = document.createElement('img'); im.src = 'img/zb/role_' + ZB.role + '.webp'; im.alt = R.n; im.width = 380; im.height = 380; ic.append(im);
   $('zbCardName').textContent = R.ic + ' ' + R.n; $('zbCardTxt').textContent = R.d;
   const mt = $('zbCardMates'); mt.textContent = '';
@@ -14395,7 +14417,7 @@ function zbSelectable(id){
     if (!ZB.role) return false;
     if (ZB.role === 'z') return !ZB.mates.includes(id) && id !== me.id;
     if (ZB.role === 'heal') return id !== ZB.lastHeal;
-    if (ZB.role === 'camp') return true;
+    if (ZB.role === 'camp') return false;
     return id !== me.id;
   }
   if (ZB.compose) return ZB.compose.k === 'heal' || id !== me.id;
@@ -14431,7 +14453,7 @@ function zbRender(){
   if (ZB.over) h = ZB.side === 'z' ? 'Les kitsunes ont gagné' : 'Le camp a gagné';
   else if (ZB.ph === 'roles') h = 'Découvrez votre rôle';
   else if (!alive) h = 'Vous êtes un fantôme 👻';
-  else if (ZB.ph === 'night') h = ({ z:'Ensorcelez un campeur 🦊', lamp:'Éclairez 2 tentes 🔦', heal:'Protégez une tente 🩹', track:'Surveillez une tente 👣', camp:'Touchez une tente, puis dormez 💤' })[ZB.role] || 'La nuit tombe…';
+  else if (ZB.ph === 'night') h = ({ z:'Ensorcelez un campeur 🦊', lamp:'Éclairez 2 tentes 🔦', heal:'Protégez une tente 🩹', track:'Surveillez une tente 👣', camp:'Vous dormez… 💤' })[ZB.role] || 'La nuit tombe…';
   else if (ZB.ph === 'morn') h = 'Le jour se lève';
   else if (ZB.ph === 'day') h = 'Le camp discute';
   if (ZB.compose) h = ZB.compose.n === 2 ? 'Touchez 2 tentes' : 'Touchez une tente';
@@ -14479,7 +14501,7 @@ function zbRender(){
     if (tag.textContent) b.append(tag);
     const deadMark = dead ? (d && d.how === 'vote' ? '🔒' : '💤') : '';
     if (ZB.zpick && ZB.zpick.a === p.id && ZB.ph === 'night'){ const z = document.createElement('span'); z.className = 'zbzp'; z.textContent = '🦊'; b.append(z); }
-    if (ZB.ready.has(p.id) && (ZB.ph === 'roles' || ZB.ph === 'night')){ const r = document.createElement('span'); r.className = 'zbok'; r.textContent = '✅'; b.append(r); }
+    if (ZB.ready.has(p.id) && ZB.ph === 'roles'){ const r = document.createElement('span'); r.className = 'zbok'; r.textContent = '✅'; b.append(r); }
     slot.append(b);
     if (deadMark){ const x = document.createElement('span'); x.className = 'zbx'; x.textContent = deadMark; slot.append(x); }
     if (myClaims[p.id] && (ZB.ph === 'day' || ZB.ph === 'vote')) slot.append(zbClaimText(myClaims[p.id]));
@@ -14494,7 +14516,7 @@ function zbRender(){
   // the buttons of the day, and my notes from the night
   zbChatRender(alive);
   const dn = $('zbDone'), roles = ZB.ph === 'roles', nt0 = ZB.ph === 'night', mine = ZB.ready.has(me.id);
-  dn.hidden = ZB.over || !alive || !(roles || nt0) || !ZB.role;
+  dn.hidden = ZB.over || !alive || !(roles || nt0) || !ZB.role || (nt0 && ZB.role === 'camp');
   dn.disabled = mine || (nt0 && !ZB.act);
   dn.textContent = mine ? '⏳ On attend les autres…' : roles ? '✅ Prêt !' : '✅ Valider ma nuit';
   $('zbCardReady').hidden = !(roles && !mine && alive);
@@ -15028,7 +15050,7 @@ const BRIEF = {
     tip:'Coureurs : la flèche verte pointe vers la sortie la plus proche, à vol d\'oiseau. Quand le cœur s\'emballe, changez de couloir. Minotaure : il y a deux sorties très loin l\'une de l\'autre, inutile d\'en garder une, chassez !' },
   carrom:{ ctl:[['📱', 'Glissez le doigt sur votre ligne pour placer le palet. Puis posez le doigt sur le palet, tirez vers vous comme un lance-pierre et lâchez : plus vous tirez, plus il part fort.'], ['💻', '← → pour placer, ↑ ↓ pour viser, Espace maintenu puis relâché pour tirer.']],
     tip:'Un pion rentré fait rejouer. La reine rouge ne compte que si vous rentrez un autre pion juste après. Et gare au palet : s\'il tombe, c\'est une faute.' },
-  zombie:{ ctl:[['🌙', 'La nuit, touchez une tente puis « Valider ma nuit » : selon votre rôle, vous ensorcelez, éclairez, protégez ou surveillez. Les campeurs touchent aussi une tente, pour que personne ne devine qui a un pouvoir. Seuls les deux kitsunes peuvent se parler la nuit.'], ['☀️', 'Le jour, tout le camp discute pendant 1 minute : écrivez, ou touchez 💬 pour choisir une phrase toute faite (Pas moi, Je pense que c\'est…, Je suis la Lampe…). Puis on vote en touchant la tente de son suspect.']],
+  zombie:{ ctl:[['🌙', 'La nuit, touchez une tente puis « Valider ma nuit » : selon votre rôle, vous ensorcelez, éclairez, protégez ou surveillez. Les campeurs dorment, et la nuit dure un temps au hasard, pour que personne ne devine qui a un pouvoir. Seuls les deux kitsunes peuvent se parler la nuit.'], ['☀️', 'Le jour, tout le camp discute pendant 1 minute : écrivez, ou touchez 💬 pour choisir une phrase toute faite (Pas moi, Je pense que c\'est…, Je suis la Lampe…). Puis on vote en touchant la tente de son suspect.']],
     tip:'La Lampe torche sait seulement qu\'un kitsune est dans l\'une des deux tentes, pas laquelle. Si deux joueurs disent être la Lampe, l\'un des deux ment. Un joueur enfermé ou mordu montre son vrai rôle.' },
   dahi:{ ctl:[['📱', 'Maintenez le bouton ◀ ou ▶ pour ramener la bille de votre niveau au milieu. Lâchez dès qu\'elle y est.'], ['💻', '← → ou Q D.']],
     tip:'Votre étage est entouré de pointillés blancs. Il penche tout seul, et encore plus quand l\'étage du dessous penche ou quand le grimpeur passe sur vous. Gare aux seaux d\'eau de la foule, et quand le vent est annoncé, poussez contre lui !' },
