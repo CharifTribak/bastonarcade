@@ -857,6 +857,24 @@ html,body{overscroll-behavior-y:none}   /* no pull-to-refresh: a reload would dr
 @keyframes zbpop{from{opacity:0;transform:scale(.3);filter:blur(6px)}}
 #zbTime.low{background:#E3262B;color:#fff;border-color:#fff}
 @media (max-width:420px){.zbslot{width:64px}.zbf{width:38px;height:38px;border-width:3px}.zbc{min-height:76px;padding-top:13px}.zbnm{font-size:10px}.zbbar button{font-size:17px}}
+/* the drawn tents: white drawing multiplied over the player's colour, clipped to the tent's own shape */
+.zbc.tent{background:none!important;border:0;box-shadow:none;clip-path:none;padding:0;min-height:0;gap:2px;isolation:isolate;transition:transform .12s,filter .25s}
+.zbtb{position:relative;display:block;width:100%;background:color-mix(in srgb,var(--c) 70%,#fff);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.zbtl{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;pointer-events:none}
+.zbc.tent .zbf{position:absolute;width:46%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%);border-width:3px}
+.night .zbc.tent{filter:brightness(.9) saturate(.95)}
+.zbc.tent.can{filter:drop-shadow(0 0 0 transparent)}
+.zbc.tent.sel{transform:translateY(-4px) scale(1.06);filter:drop-shadow(0 0 4px #FFD21F) drop-shadow(0 0 2px #FFD21F)}
+.zbc.tent.me .zbnm{outline:3px solid #FF3EA5;outline-offset:1px}
+.zbc.tent.me{outline:0}
+.zbc.tent.dead{filter:grayscale(.9) brightness(.8);opacity:.75}
+.zbc.tent.dead .zbf{opacity:.35}
+.zbc.tent .zbnm{margin-top:-6px;background:#C98A4B;color:#fff;border:2px solid #000;border-radius:3px;text-shadow:1px 1px 0 #000;box-shadow:2px 2px 0 rgba(0,0,0,.4);position:relative;z-index:1}
+.zbc.tent .zbtag{top:4px;right:0}
+.zbc.tent .zbzp,.zbc.tent .zbok{top:4px;left:0}
+.zbslot{width:100px}
+.zbx{top:30%}
+@media (max-width:420px){.zbslot{width:82px}}
 @media (prefers-reduced-motion:reduce){.zbq,.zbv i,.zbcin,.zbcic img,.zbfire .glow,.zbslot::before{animation:none}.zbc,.zbstage{transition:none}}
 
 /* ---- dahi handi ---- */
@@ -13975,6 +13993,7 @@ const ZB_ROLES = {
   track:{ ic:'👣', n:'Pisteur', d:'Chaque nuit, surveillez une tente : vous verrez si quelqu\'un en est sorti.' },
   camp:{ ic:'⛺', n:'Campeur', d:'Pas de pouvoir : écoutez les indices et démasquez les kitsunes au vote.' }
 };
+const ZB_TENTS = [{ src:'img/zb/tent1.webp', ar:'300/250', cx:.5, cy:.67 }, { src:'img/zb/tent2.webp', ar:'300/222', cx:.5, cy:.6 }, { src:'img/zb/tent3.webp', ar:'300/283', cx:.5, cy:.72 }];
 const ZB_NPC = ['Max', 'Zoé', 'Sam', 'Lina', 'Tim', 'Nour', 'Kai', 'Ana', 'Raj', 'Mia'];
 let HZ = null, ZB = null;
 const zbShuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random()*(i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -14357,10 +14376,15 @@ function zbRender(){
     if (sel.includes(p.id)) b.classList.add('sel');
     if (ZB.role === 'z' && ZB.mates.includes(p.id)) b.classList.add('mate');
     if (zbSelectable(p.id)) b.classList.add('can'); else b.disabled = true;
-    const f = document.createElement('span'); f.className = 'zbf'; f.style.borderColor = p.color; f.style.backgroundColor = p.color;
+    // a drawn tent tinted in the player's colour, their face in the doorway, their name on a wooden sign
+    const T = ZB_TENTS[pi % ZB_TENTS.length]; b.classList.add('tent'); b.style.setProperty('--c', p.color);
+    const tb = document.createElement('span'); tb.className = 'zbtb'; tb.style.aspectRatio = T.ar; tb.style.webkitMaskImage = tb.style.maskImage = 'url(' + T.src + ')';
+    const tl = document.createElement('img'); tl.className = 'zbtl'; tl.src = T.src; tl.alt = ''; tl.draggable = false;
+    const f = document.createElement('span'); f.className = 'zbf'; f.style.borderColor = p.color; f.style.backgroundColor = p.color; f.style.left = T.cx*100 + '%'; f.style.top = T.cy*100 + '%';
     if (p.av !== null) f.style.backgroundImage = 'url(' + avSrc(p.av) + ')';
-    const n = document.createElement('span'); n.className = 'zbnm'; n.textContent = p.name; n.setAttribute('translate', 'no'); n.style.background = p.color; n.style.color = inkOn(p.color);
-    b.append(f, n);
+    tb.append(tl, f);
+    const n = document.createElement('span'); n.className = 'zbnm'; n.textContent = p.name; n.setAttribute('translate', 'no');
+    b.append(tb, n);
     const tag = document.createElement('span'); tag.className = 'zbtag';
     tag.textContent = revealed && ZB_ROLES[revealed] ? ZB_ROLES[revealed].ic : (ZB.role === 'z' && ZB.mates.includes(p.id)) ? '🦊' : p.npc ? '🤖' : '';
     if (tag.textContent) b.append(tag);
