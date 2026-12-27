@@ -13,19 +13,23 @@ jobs:
   push:
     runs-on: ubuntu-latest
     env:
-      BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+      HAS_KEY: ${{ secrets.BUTLER_API_KEY != '' }}      # only says whether the key exists; the key itself goes to the sending step alone
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
       - name: Build the itch.io version
         run: python3 tools/itch_build.py dist/itch
       - name: Install butler
-        if: env.BUTLER_API_KEY != ''
+        if: env.HAS_KEY == 'true'
         run: |
-          curl -sSL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          curl -fsSL --proto '=https' -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
           unzip -q butler.zip -d butler && chmod +x butler/butler && ./butler/butler -V
       - name: Push to itch.io
-        if: env.BUTLER_API_KEY != ''
+        if: env.HAS_KEY == 'true'
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
         run: ./butler/butler push dist/itch chariftribak/bastonarcade:html5 --userversion "$(date -u +%Y.%m.%d)-${GITHUB_SHA::7}"
       - name: No key yet
-        if: env.BUTLER_API_KEY == ''
+        if: env.HAS_KEY != 'true'
         run: echo "BUTLER_API_KEY is not set, nothing sent to itch.io"

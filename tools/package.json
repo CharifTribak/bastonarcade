@@ -1,0 +1,6 @@
+{
+  "name": "bastonarcade-tools",
+  "private": true,
+  "description": "Tools that build the published copy of the site; nothing here is sent to players",
+  "dependencies": { "terser": "5.51.4" }
+}

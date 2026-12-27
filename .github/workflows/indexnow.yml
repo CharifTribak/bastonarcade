@@ -11,10 +11,12 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           fetch-depth: 0
       # let GitHub Pages publish the new pages (and the key file) first
       - run: sleep 90
       - name: Send the changed pages
-        run: python3 tools/indexnow.py "${{ github.event_name == 'push' && github.event.before || 'HEAD~50' }}"
+        env:
+          SINCE: ${{ github.event_name == 'push' && github.event.before || 'HEAD~50' }}
+        run: python3 tools/indexnow.py "$SINCE"
